@@ -2,7 +2,7 @@
   "source": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule",
   "page": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule",
   "last_updated": "2026-09-21",
-  "fetched_at": "2026-11-14T13:58:05Z",
+  "fetched_at": "2026-12-23T01:38:51Z",
   "models": {
     "text_generation": [
       {
@@ -13,7 +13,7 @@
         "status": "Generally Available",
         "lifecycle": "Deprecated",
         "deprecation_date": "2026-05-16",
-        "retirement_date": "2026-11-15",
+        "retirement_date": "2026-11-17",
         "replacement": null
       },
       {
@@ -36,7 +36,11 @@
         "lifecycle": "Deprecated",
         "deprecation_date": "2026-04-14",
         "retirement_date": "2027-04-14",
-        "replacement": null
+        "replacement": "gpt-6-luna",
+        "replacement_version": "2026-09-22",
+        "regional_replacement": "gpt-5-mini",
+        "regional_replacement_version": "2025-08-07",
+        "regional_standard_retired": true
       },
       {
         "model": "gpt-4.1-nano",
@@ -59,7 +63,8 @@
         "deprecation_date": "2025-05-13",
         "retirement_date": "2027-01-14",
         "replacement": "gpt-5.1",
-        "replacement_version": "2025-11-13"
+        "replacement_version": "2025-11-13",
+        "regional_standard_retired": true
       },
       {
         "model": "gpt-4o",
@@ -70,7 +75,11 @@
         "lifecycle": "Deprecated",
         "deprecation_date": "2025-08-06",
         "retirement_date": "2027-04-14",
-        "replacement": "gpt-5.1"
+        "replacement": "gpt-6-luna",
+        "replacement_version": "2026-09-22",
+        "regional_replacement": "gpt-5.1",
+        "regional_replacement_version": "2025-11-13",
+        "regional_standard_retired": true
       },
       {
         "model": "gpt-4o",
@@ -81,7 +90,11 @@
         "lifecycle": "Legacy",
         "deprecation_date": null,
         "retirement_date": "2027-04-14",
-        "replacement": "gpt-5.1"
+        "replacement": "gpt-6-luna",
+        "replacement_version": "2026-09-22",
+        "regional_replacement": "gpt-5.1",
+        "regional_replacement_version": "2025-11-13",
+        "regional_standard_retired": true
       },
       {
         "model": "gpt-4o-mini",
@@ -92,7 +105,11 @@
         "lifecycle": "Deprecated",
         "deprecation_date": "2025-07-18",
         "retirement_date": "2027-04-14",
-        "replacement": null
+        "replacement": "gpt-6-luna",
+        "replacement_version": "2026-09-22",
+        "regional_replacement": "gpt-5-mini",
+        "regional_replacement_version": "2025-08-07",
+        "regional_standard_retired": true
       },
       {
         "model": "gpt-5",
@@ -104,28 +121,6 @@
         "deprecation_date": null,
         "retirement_date": "2027-02-09",
         "replacement": null
-      },
-      {
-        "model": "gpt-5-chat",
-        "version": "2025-08-07",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-29",
-        "replacement": "gpt-chat-latest"
-      },
-      {
-        "model": "gpt-5-chat",
-        "version": "2025-10-03",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-05-13",
-        "replacement": "gpt-chat-latest"
       },
       {
         "model": "gpt-5-codex",
@@ -183,17 +178,6 @@
         "replacement": null
       },
       {
-        "model": "gpt-5.1-chat",
-        "version": "2025-11-13",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-29",
-        "replacement": "gpt-chat-latest"
-      },
-      {
         "model": "gpt-5.1-codex",
         "version": "2025-11-13",
         "provider": "Azure OpenAI",
@@ -233,31 +217,9 @@
         "sold_by": "azure",
         "status": "Generally Available",
         "lifecycle": "GA",
-        "deprecation_date": "No earlier than 2026-12-12",
+        "deprecation_date": null,
         "retirement_date": "2027-06-08",
         "replacement": null
-      },
-      {
-        "model": "gpt-5.2-chat",
-        "version": "2025-12-11",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-05-13",
-        "replacement": "gpt-chat-latest"
-      },
-      {
-        "model": "gpt-5.2-chat",
-        "version": "2026-02-10",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-29",
-        "replacement": "gpt-chat-latest"
       },
       {
         "model": "gpt-5.2-codex",
@@ -269,17 +231,6 @@
         "deprecation_date": null,
         "retirement_date": "2027-07-13",
         "replacement": null
-      },
-      {
-        "model": "gpt-5.3-chat",
-        "version": "2026-03-03",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-29",
-        "replacement": "gpt-chat-latest"
       },
       {
         "model": "gpt-5.3-codex",
@@ -381,6 +332,61 @@
         "replacement": null
       },
       {
+        "model": "gpt-6-astra",
+        "version": "2026-09-03",
+        "provider": "Azure OpenAI",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2028-01-11",
+        "replacement": null
+      },
+      {
+        "model": "gpt-6-luna",
+        "version": "2026-09-22",
+        "provider": "Azure OpenAI",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2028-03-11",
+        "replacement": null
+      },
+      {
+        "model": "gpt-6-sol",
+        "version": "2026-09-22",
+        "provider": "Azure OpenAI",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2028-03-11",
+        "replacement": null
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "version": "2026-09-29",
+        "provider": "Azure OpenAI",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2028-03-11",
+        "replacement": null
+      },
+      {
+        "model": "gpt-6.1-terra",
+        "version": "2026-10-26",
+        "provider": "Azure OpenAI",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2027-10-26",
+        "replacement": null
+      },
+      {
         "model": "gpt-chat-latest",
         "version": "2026-05-05",
         "provider": "Azure OpenAI",
@@ -432,7 +438,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2027-05-18",
+        "retirement_date": "2027-02-02",
         "replacement": null
       },
       {
@@ -543,50 +549,6 @@
         ]
       },
       {
-        "model": "DeepSeek-R1",
-        "version": "1",
-        "provider": "DeepSeek",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-08-13",
-        "replacement": "DeepSeek-V4-Pro"
-      },
-      {
-        "model": "DeepSeek-R1-0528",
-        "version": "1",
-        "provider": "DeepSeek",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-07-13",
-        "replacement": "DeepSeek-V4-Pro"
-      },
-      {
-        "model": "DeepSeek-V3-0324",
-        "version": "1",
-        "provider": "DeepSeek",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-07-13",
-        "replacement": "DeepSeek-V4-Flash"
-      },
-      {
-        "model": "DeepSeek-V3.1",
-        "version": "1",
-        "provider": "DeepSeek",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-07-13",
-        "replacement": "DeepSeek-V4-Flash"
-      },
-      {
         "model": "DeepSeek-V3.2",
         "version": "1",
         "provider": "DeepSeek",
@@ -594,7 +556,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-11-01",
+        "retirement_date": "2027-11-02",
         "replacement": "DeepSeek-V4.1-Flash"
       },
       {
@@ -616,7 +578,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2028-02-20",
+        "retirement_date": "2028-02-22",
         "replacement": "DeepSeek-V4-Flash-0731"
       },
       {
@@ -627,7 +589,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-12-03",
+        "retirement_date": "2027-03-06",
         "replacement": null
       },
       {
@@ -638,7 +600,40 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2028-02-20",
+        "retirement_date": "2028-02-22",
+        "replacement": null
+      },
+      {
+        "model": "DeepSeek-V4-Pro-0813",
+        "version": "2026-08-13",
+        "provider": "DeepSeek",
+        "sold_by": "azure",
+        "status": "Preview",
+        "lifecycle": "Preview",
+        "deprecation_date": null,
+        "retirement_date": "2026-12-15",
+        "replacement": null
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "version": "2026-09-10",
+        "provider": "DeepSeek",
+        "sold_by": "azure",
+        "status": "Preview",
+        "lifecycle": "Preview",
+        "deprecation_date": null,
+        "retirement_date": "2027-03-06",
+        "replacement": null
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "version": "2026-10-17",
+        "provider": "DeepSeek",
+        "sold_by": "azure",
+        "status": "Preview",
+        "lifecycle": "Preview",
+        "deprecation_date": null,
+        "retirement_date": "2027-03-06",
         "replacement": null
       },
       {
@@ -649,7 +644,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-01-31",
+        "retirement_date": "2027-02-03",
         "replacement": null
       },
       {
@@ -660,7 +655,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-11-19",
+        "retirement_date": "2027-02-03",
         "replacement": null
       },
       {
@@ -692,8 +687,30 @@
         "sold_by": "azure",
         "status": "Generally Available",
         "lifecycle": "GA",
-        "deprecation_date": "2026-11-18",
+        "deprecation_date": null,
         "retirement_date": "2027-05-20",
+        "replacement": null
+      },
+      {
+        "model": "MAI-Thinking-1",
+        "version": "2026-06-01",
+        "provider": "Microsoft",
+        "sold_by": "azure",
+        "status": "Preview",
+        "lifecycle": "Preview",
+        "deprecation_date": null,
+        "retirement_date": "2027-03-02",
+        "replacement": null
+      },
+      {
+        "model": "Microsoft-Decision-1",
+        "version": "1",
+        "provider": "Microsoft",
+        "sold_by": "azure",
+        "status": "Preview",
+        "lifecycle": "Preview",
+        "deprecation_date": null,
+        "retirement_date": "2027-02-04",
         "replacement": null
       },
       {
@@ -774,28 +791,6 @@
         "replacement": null
       },
       {
-        "model": "grok-3",
-        "version": "1",
-        "provider": "xAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-05-01",
-        "replacement": "grok-4"
-      },
-      {
-        "model": "grok-3-mini",
-        "version": "1",
-        "provider": "xAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-05-01",
-        "replacement": "grok-4-1-fast-reasoning"
-      },
-      {
         "model": "grok-4",
         "version": "1",
         "provider": "xAI",
@@ -803,7 +798,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-01-31",
+        "retirement_date": "2027-02-03",
         "replacement": null
       },
       {
@@ -851,26 +846,37 @@
         "replacement": null
       },
       {
-        "model": "grok-4-fast-non-reasoning",
+        "model": "grok-4.3",
         "version": "1",
         "provider": "xAI",
         "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
+        "status": "Preview",
+        "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-05-01",
-        "replacement": "grok-4-1-fast-non-reasoning"
+        "retirement_date": "2027-05-12",
+        "replacement": null
       },
       {
-        "model": "grok-4-fast-reasoning",
+        "model": "grok-4.6",
+        "version": "1",
+        "provider": "xAI",
+        "sold_by": "azure",
+        "status": "Preview",
+        "lifecycle": "Preview",
+        "deprecation_date": null,
+        "retirement_date": "2027-08-24",
+        "replacement": null
+      },
+      {
+        "model": "grok-4.7",
         "version": "1",
         "provider": "xAI",
         "sold_by": "azure",
         "status": "Generally Available",
-        "lifecycle": "Retired",
+        "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-05-01",
-        "replacement": "grok-4-1-fast-reasoning"
+        "retirement_date": "2027-10-05",
+        "replacement": null
       },
       {
         "model": "grok-code-fast-1",
@@ -880,7 +886,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-01-31",
+        "retirement_date": "2027-02-03",
         "replacement": null
       },
       {
@@ -913,7 +919,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-02-10",
+        "retirement_date": null,
         "replacement": null
       },
       {
@@ -935,7 +941,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-01-15",
+        "retirement_date": null,
         "replacement": null
       },
       {
@@ -1001,7 +1007,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-02-02",
+        "retirement_date": null,
         "replacement": null
       },
       {
@@ -1016,17 +1022,6 @@
         "replacement": "claude-opus-5-5"
       },
       {
-        "model": "claude-opus-4-1",
-        "version": "",
-        "provider": "Anthropic",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-08-05",
-        "replacement": "claude-opus-5"
-      },
-      {
         "model": "claude-haiku-4-5",
         "version": "1",
         "provider": "Anthropic",
@@ -1034,8 +1029,8 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-02-22",
-        "replacement": "claude-haiku-5-5"
+        "retirement_date": null,
+        "replacement": null
       },
       {
         "model": "claude-haiku-4-5",
@@ -1045,8 +1040,8 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-02-22",
-        "replacement": "claude-haiku-5-5"
+        "retirement_date": null,
+        "replacement": null
       },
       {
         "model": "claude-fable-5-1",
@@ -1056,7 +1051,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2027-12-05",
+        "retirement_date": "2027-12-07",
         "replacement": null
       },
       {
@@ -1067,7 +1062,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2027-12-05",
+        "retirement_date": "2027-12-07",
         "replacement": null
       },
       {
@@ -1078,7 +1073,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2027-09-01",
+        "retirement_date": "2027-12-07",
         "replacement": null
       },
       {
@@ -1094,50 +1089,6 @@
         "qualifier": "gated research preview"
       },
       {
-        "model": "Cohere-command-r-08-2024",
-        "version": "1",
-        "provider": "Cohere",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-05-12",
-        "replacement": null
-      },
-      {
-        "model": "Cohere-command-r-plus-08-2024",
-        "version": "1",
-        "provider": "Cohere",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-05-12",
-        "replacement": null
-      },
-      {
-        "model": "Llama-3.2-11B-Vision-Instruct",
-        "version": "",
-        "provider": "Meta",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-13",
-        "replacement": null
-      },
-      {
-        "model": "Llama-3.2-90B-Vision-Instruct",
-        "version": "",
-        "provider": "Meta",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-13",
-        "replacement": null
-      },
-      {
         "model": "Llama-3.3-70B-Instruct",
         "version": "",
         "provider": "Meta",
@@ -1145,7 +1096,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-01-31",
+        "retirement_date": "2027-02-03",
         "replacement": null
       },
       {
@@ -1156,7 +1107,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-11-19",
+        "retirement_date": "2027-02-03",
         "replacement": null
       },
       {
@@ -1167,40 +1118,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-01-31",
-        "replacement": null
-      },
-      {
-        "model": "Meta-Llama-3.1-405B-Instruct",
-        "version": "",
-        "provider": "Meta",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-13",
-        "replacement": null
-      },
-      {
-        "model": "Meta-Llama-3.1-8B",
-        "version": "",
-        "provider": "Meta",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-13",
-        "replacement": null
-      },
-      {
-        "model": "Meta-Llama-3.1-8B-Instruct",
-        "version": "",
-        "provider": "Meta",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-06-13",
+        "retirement_date": "2027-02-03",
         "replacement": null
       },
       {
@@ -1292,6 +1210,17 @@
         "replacement": "mistral-medium-3-5"
       },
       {
+        "model": "mistral-medium-3-5",
+        "version": "1",
+        "provider": "Mistral AI",
+        "sold_by": "partner",
+        "status": "Preview",
+        "lifecycle": "Preview",
+        "deprecation_date": null,
+        "retirement_date": "2027-10-01",
+        "replacement": null
+      },
+      {
         "model": "mistral-small-2503",
         "version": "1",
         "provider": "Mistral AI",
@@ -1337,8 +1266,14 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-10-15",
-        "replacement": null
+        "retirement_date": "2027-01-20",
+        "replacement": "gpt-live-transcribe",
+        "replacement_alts": [
+          "gpt-transcribe",
+          "Azure Transcribe",
+          "Azure LLM Speech",
+          "MAI-Transcribe-2.5"
+        ]
       },
       {
         "model": "gpt-4o-mini-transcribe",
@@ -1349,7 +1284,13 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-06-15",
-        "replacement": null
+        "replacement": "gpt-transcribe",
+        "replacement_alts": [
+          "gpt-live-transcribe",
+          "Azure Transcribe",
+          "Azure LLM Speech",
+          "MAI-Transcribe-2.5"
+        ]
       },
       {
         "model": "gpt-4o-mini-tts",
@@ -1359,8 +1300,14 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-10-15",
-        "replacement": null
+        "retirement_date": "2027-01-20",
+        "replacement": "Azure Text to speech",
+        "replacement_alts": [
+          "Azure Speech DragonHD",
+          "Azure Speech DragonHDOmni",
+          "MAI-Voice-2.1",
+          "MAI-Voice-2.1-Flash"
+        ]
       },
       {
         "model": "gpt-4o-mini-tts",
@@ -1371,7 +1318,13 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-06-15",
-        "replacement": null
+        "replacement": "Azure Text to speech",
+        "replacement_alts": [
+          "Azure Speech DragonHD",
+          "Azure Speech DragonHDOmni",
+          "MAI-Voice-2.1",
+          "MAI-Voice-2.1-Flash"
+        ]
       },
       {
         "model": "gpt-4o-transcribe",
@@ -1381,8 +1334,13 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-10-15",
-        "replacement": null
+        "retirement_date": "2027-02-26",
+        "replacement": "gpt-transcribe",
+        "replacement_alts": [
+          "gpt-live-transcribe",
+          "Azure LLM Speech",
+          "MAI-Transcribe-2.5"
+        ]
       },
       {
         "model": "gpt-4o-transcribe-diarize",
@@ -1393,7 +1351,11 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-04-15",
-        "replacement": null
+        "replacement": "Azure Transcribe",
+        "replacement_alts": [
+          "Azure LLM Speech",
+          "MAI-Transcribe-2.5 (with diarization enabled)"
+        ]
       },
       {
         "model": "gpt-audio",
@@ -1404,7 +1366,7 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-03-02",
-        "replacement": null
+        "replacement": "gpt-audio-1.5"
       },
       {
         "model": "gpt-audio-1.5",
@@ -1426,7 +1388,7 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-04-06",
-        "replacement": null
+        "replacement": "gpt-audio-1.5"
       },
       {
         "model": "gpt-audio-mini",
@@ -1437,6 +1399,17 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-06-15",
+        "replacement": "gpt-audio-1.5"
+      },
+      {
+        "model": "gpt-live-transcribe",
+        "version": "2026-07-28",
+        "provider": "Azure OpenAI",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2028-02-01",
         "replacement": null
       },
       {
@@ -1448,18 +1421,7 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-03-02",
-        "replacement": null
-      },
-      {
-        "model": "gpt-realtime-1.5",
-        "version": "2026-02-23",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "GA",
-        "deprecation_date": null,
-        "retirement_date": "2027-08-24",
-        "replacement": null
+        "replacement": "gpt-realtime-2.1"
       },
       {
         "model": "gpt-realtime-2",
@@ -1473,28 +1435,6 @@
         "replacement": "gpt-realtime-2.1"
       },
       {
-        "model": "gpt-realtime-2.1",
-        "version": "2026-07-07",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "GA",
-        "deprecation_date": null,
-        "retirement_date": "2027-06-25",
-        "replacement": null
-      },
-      {
-        "model": "gpt-realtime-2.1-mini",
-        "version": "2026-07-07",
-        "provider": "Azure OpenAI",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "GA",
-        "deprecation_date": null,
-        "retirement_date": "2027-06-25",
-        "replacement": null
-      },
-      {
         "model": "gpt-realtime-mini",
         "version": "2025-10-06",
         "provider": "Azure OpenAI",
@@ -1503,7 +1443,7 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-04-06",
-        "replacement": null
+        "replacement": "gpt-realtime-2.1-mini"
       },
       {
         "model": "gpt-realtime-mini",
@@ -1514,28 +1454,39 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2027-06-15",
-        "replacement": null
+        "replacement": "gpt-realtime-2.1-mini"
       },
       {
-        "model": "gpt-realtime-mini",
-        "version": "2025-10-06",
+        "model": "gpt-realtime-translate",
+        "version": "2026-05-06",
         "provider": "Azure OpenAI",
         "sold_by": "azure",
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-09-21",
+        "retirement_date": "2027-11-09",
         "replacement": null
       },
       {
-        "model": "gpt-realtime-mini",
-        "version": "2025-12-15",
+        "model": "gpt-realtime-whisper",
+        "version": "2026-05-06",
         "provider": "Azure OpenAI",
         "sold_by": "azure",
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-12-15",
+        "retirement_date": "2027-11-09",
+        "replacement": null
+      },
+      {
+        "model": "gpt-transcribe",
+        "version": "2026-07-28",
+        "provider": "Azure OpenAI",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2028-02-01",
         "replacement": null
       },
       {
@@ -1546,8 +1497,14 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-12-15",
-        "replacement": null
+        "retirement_date": "2027-01-20",
+        "replacement": "Azure Text to speech",
+        "replacement_alts": [
+          "Azure Speech DragonHD",
+          "Azure Speech DragonHDOmni",
+          "MAI-Voice-2.1",
+          "MAI-Voice-2.1-Flash"
+        ]
       },
       {
         "model": "tts-hd",
@@ -1557,8 +1514,14 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-12-15",
-        "replacement": null
+        "retirement_date": "2027-01-20",
+        "replacement": "Azure Text to speech",
+        "replacement_alts": [
+          "Azure Speech DragonHD",
+          "Azure Speech DragonHDOmni",
+          "MAI-Voice-2.1",
+          "MAI-Voice-2.1-Flash"
+        ]
       },
       {
         "model": "whisper",
@@ -1568,8 +1531,14 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-12-15",
-        "replacement": null
+        "retirement_date": "2027-02-26",
+        "replacement": "Transcription: gpt-transcribe",
+        "replacement_alts": [
+          "gpt-live-transcribe",
+          "Azure Transcribe",
+          "Azure LLM Speech",
+          "MAI-Transcribe-2.5 Translation: gpt-realtime-translate or Azure LLM Speech"
+        ]
       },
       {
         "model": "MAI-Transcribe-1",
@@ -1581,6 +1550,17 @@
         "deprecation_date": null,
         "retirement_date": "2026-09-15",
         "replacement": "MAI-Transcribe-1.5"
+      },
+      {
+        "model": "MAI-Transcribe-2-Streaming",
+        "version": "2026-08-06",
+        "provider": "Microsoft",
+        "sold_by": "azure",
+        "status": "Preview",
+        "lifecycle": "Preview",
+        "deprecation_date": null,
+        "retirement_date": "2026-12-04",
+        "replacement": null
       }
     ],
     "image_and_video": [
@@ -1592,7 +1572,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-10-23",
+        "retirement_date": "2026-10-28",
         "replacement": null
       },
       {
@@ -1603,8 +1583,8 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-04-07",
-        "replacement": null
+        "retirement_date": "2027-03-01",
+        "replacement": "gpt-image-2.6-flare"
       },
       {
         "model": "gpt-image-1.5",
@@ -1614,8 +1594,8 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-12-16",
-        "replacement": null
+        "retirement_date": "2027-03-01",
+        "replacement": "gpt-image-2.6-flare"
       },
       {
         "model": "gpt-image-2",
@@ -1625,8 +1605,8 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-10-21",
-        "replacement": null
+        "retirement_date": "2027-03-01",
+        "replacement": "gpt-image-2.6-flare or gpt-image-2.6-sunburst"
       },
       {
         "model": "gpt-image-2.5-flare",
@@ -1651,26 +1631,25 @@
         "replacement": null
       },
       {
-        "model": "sora-2",
-        "version": "2025-10-06",
+        "model": "gpt-image-2.6-flare",
+        "version": "2026-11-04",
         "provider": "Azure OpenAI",
         "sold_by": "azure",
-        "status": "Preview",
-        "lifecycle": "Preview",
+        "status": "Generally Available",
+        "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-07-15",
-        "replacement": "sora-2",
-        "replacement_version": "2025-12-08"
+        "retirement_date": "2027-11-04",
+        "replacement": null
       },
       {
-        "model": "sora-2",
-        "version": "2025-12-08",
+        "model": "gpt-image-2.6-sunburst",
+        "version": "2026-11-04",
         "provider": "Azure OpenAI",
         "sold_by": "azure",
-        "status": "Preview",
-        "lifecycle": "Preview",
+        "status": "Generally Available",
+        "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-10-15",
+        "retirement_date": "2027-11-04",
         "replacement": null
       },
       {
@@ -1725,7 +1704,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-10-01",
+        "retirement_date": "2026-11-24",
         "replacement": null
       },
       {
@@ -1736,7 +1715,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-10-01",
+        "retirement_date": "2026-11-24",
         "replacement": null
       },
       {
@@ -1747,7 +1726,29 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-10-01",
+        "retirement_date": "2026-11-24",
+        "replacement": null
+      },
+      {
+        "model": "MAI-Image-2.6",
+        "version": "2026-07-31",
+        "provider": "Microsoft",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2027-05-01",
+        "replacement": null
+      },
+      {
+        "model": "MAI-Image-2.6-Flash",
+        "version": "2026-07-31",
+        "provider": "Microsoft",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2027-05-01",
         "replacement": null
       },
       {
@@ -1758,52 +1759,8 @@
         "status": "Generally Available",
         "lifecycle": "Retired",
         "deprecation_date": null,
-        "retirement_date": "2026-08-15",
+        "retirement_date": "2026-08-28",
         "replacement": "MAI-Image-2.5-Flash"
-      },
-      {
-        "model": "MAI-Image-2",
-        "version": "2026-02-20",
-        "provider": "Microsoft",
-        "sold_by": "azure",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-08-15",
-        "replacement": "MAI-Image-2.5"
-      },
-      {
-        "model": "Stable-Diffusion-3.5-Large",
-        "version": "1",
-        "provider": "StabilityAI",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-07-31",
-        "replacement": null
-      },
-      {
-        "model": "Stable-Image-Core",
-        "version": "1",
-        "provider": "StabilityAI",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-07-31",
-        "replacement": null
-      },
-      {
-        "model": "Stable-Image-Ultra",
-        "version": "1",
-        "provider": "StabilityAI",
-        "sold_by": "partner",
-        "status": "Generally Available",
-        "lifecycle": "Retired",
-        "deprecation_date": null,
-        "retirement_date": "2026-07-31",
-        "replacement": null
       }
     ],
     "embedding": [
@@ -1849,6 +1806,28 @@
         "lifecycle": "GA",
         "deprecation_date": null,
         "retirement_date": "2028-02-09",
+        "replacement": null
+      },
+      {
+        "model": "Cohere-Embed-V5-Fast",
+        "version": "1",
+        "provider": "Cohere",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2027-08-10",
+        "replacement": null
+      },
+      {
+        "model": "Cohere-Embed-V5-Pro",
+        "version": "1",
+        "provider": "Cohere",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2027-08-10",
         "replacement": null
       },
       {
@@ -1913,7 +1892,7 @@
         "model": "gpt-4.1-nano",
         "version": "2025-04-14",
         "training_retirement": "No earlier than 2027-04-14",
-        "deployment_retirement": "2027-10-14",
+        "deployment_retirement": "2028-04-13",
         "note": "For existing customers only"
       },
       {
@@ -1947,7 +1926,7 @@
         "status": "Preview",
         "lifecycle": "Preview",
         "deprecation_date": null,
-        "retirement_date": "2026-12-15",
+        "retirement_date": "2027-01-15",
         "replacement": null
       },
       {
@@ -1958,7 +1937,7 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-09-13",
+        "retirement_date": "2027-09-14",
         "replacement": "Cohere-rerank-v5-fast"
       },
       {
@@ -1969,22 +1948,30 @@
         "status": "Generally Available",
         "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2027-09-13",
+        "retirement_date": "2027-09-14",
         "replacement": "Cohere-rerank-v5-pro"
       },
       {
-        "model": "mistral-document-ai-2505",
+        "model": "Cohere-rerank-v5-fast",
         "version": "1",
-        "provider": "Mistral AI",
+        "provider": "Cohere",
         "sold_by": "azure",
         "status": "Generally Available",
-        "lifecycle": "Retired",
+        "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-07-20",
-        "replacement": "mistral-document-ai-2512",
-        "replacement_alts": [
-          "mistral-ocr-4-0"
-        ]
+        "retirement_date": "2027-08-10",
+        "replacement": null
+      },
+      {
+        "model": "Cohere-rerank-v5-pro",
+        "version": "1",
+        "provider": "Cohere",
+        "sold_by": "azure",
+        "status": "Generally Available",
+        "lifecycle": "GA",
+        "deprecation_date": null,
+        "retirement_date": "2027-08-10",
+        "replacement": null
       },
       {
         "model": "mistral-document-ai-2512",
@@ -1998,18 +1985,15 @@
         "replacement": "mistral-ocr-4-0"
       },
       {
-        "model": "Cohere-rerank-v3.5",
+        "model": "mistral-ocr-4-0",
         "version": "1",
-        "provider": "Cohere",
-        "sold_by": "partner",
+        "provider": "Mistral AI",
+        "sold_by": "azure",
         "status": "Generally Available",
-        "lifecycle": "Retired",
+        "lifecycle": "GA",
         "deprecation_date": null,
-        "retirement_date": "2026-05-14",
-        "replacement": "Cohere-rerank-v4.0-pro",
-        "replacement_alts": [
-          "Cohere-rerank-v4.0-fast"
-        ]
+        "retirement_date": "2027-10-01",
+        "replacement": null
       }
     ]
   }

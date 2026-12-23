@@ -5944,9 +5944,12 @@
       }
     }
   },
-  "Microsoft-Decision-1": {
+  "Microsoft-Decision-1.1": {
     "all": [
       "Australia East",
+      "Brazil South",
+      "Canada Central",
+      "Canada East",
       "Central US",
       "East US",
       "East US 2",
@@ -5957,12 +5960,19 @@
       "Japan West",
       "Korea Central",
       "North Central US",
+      "Norway East",
       "Poland Central",
+      "South Africa North",
       "South Central US",
       "South India",
       "Southeast Asia",
       "Spain Central",
       "Sweden Central",
+      "Switzerland North",
+      "Switzerland West",
+      "UAE North",
+      "UK South",
+      "UK West",
       "West Central US",
       "West Europe",
       "West US",
@@ -6000,17 +6010,33 @@
       "standard-global": {
         "label": "Standard global deployments",
         "regions": [
+          "Australia East",
+          "Brazil South",
+          "Canada Central",
+          "Canada East",
           "Central US",
           "East US",
           "East US 2",
           "France Central",
           "Germany West Central",
           "Italy North",
+          "Japan East",
+          "Japan West",
+          "Korea Central",
           "North Central US",
+          "Norway East",
           "Poland Central",
+          "South Africa North",
           "South Central US",
+          "South India",
+          "Southeast Asia",
           "Spain Central",
           "Sweden Central",
+          "Switzerland North",
+          "Switzerland West",
+          "UAE North",
+          "UK South",
+          "UK West",
           "West Central US",
           "West Europe",
           "West US",
@@ -7011,6 +7037,35 @@
       }
     }
   },
+  "claude-opus-5-6": {
+    "all": [
+      "Central US",
+      "East US",
+      "East US 2",
+      "North Central US",
+      "South Central US",
+      "Sweden Central",
+      "West Central US",
+      "West US",
+      "West US 3"
+    ],
+    "skus": {
+      "marketplace-deployments-standard": {
+        "label": "Marketplace Deployments Standard",
+        "regions": [
+          "Central US",
+          "East US",
+          "East US 2",
+          "North Central US",
+          "South Central US",
+          "Sweden Central",
+          "West Central US",
+          "West US",
+          "West US 3"
+        ]
+      }
+    }
+  },
   "claude-sonnet-4-5": {
     "all": [
       "Central US",
@@ -7153,19 +7208,44 @@
       }
     }
   },
-  "codex-mini": {
+  "claude-sonnet-5-6": {
     "all": [
       "Central US",
+      "East US",
       "East US 2",
-      "Sweden Central"
+      "North Central US",
+      "South Central US",
+      "Sweden Central",
+      "West Central US",
+      "West US",
+      "West US 3"
     ],
     "skus": {
-      "standard-global": {
-        "label": "Standard global deployments",
+      "marketplace-deployments-datazone-standard": {
+        "label": "Marketplace Deployments Datazone Standard",
         "regions": [
           "Central US",
+          "East US",
           "East US 2",
-          "Sweden Central"
+          "North Central US",
+          "South Central US",
+          "West Central US",
+          "West US",
+          "West US 3"
+        ]
+      },
+      "marketplace-deployments-standard": {
+        "label": "Marketplace Deployments Standard",
+        "regions": [
+          "Central US",
+          "East US",
+          "East US 2",
+          "North Central US",
+          "South Central US",
+          "Sweden Central",
+          "West Central US",
+          "West US",
+          "West US 3"
         ]
       }
     }
@@ -11655,16 +11735,21 @@
       "datazone-standard": {
         "label": "Datazone standard",
         "regions": [
+          "Australia East",
           "Central US",
           "East US",
           "East US 2",
           "France Central",
           "Germany West Central",
           "Italy North",
+          "Japan East",
+          "Korea Central",
           "North Central US",
           "Norway East",
           "Poland Central",
           "South Central US",
+          "South India",
+          "Southeast Asia",
           "Spain Central",
           "Sweden Central",
           "Switzerland North",
@@ -12160,6 +12245,295 @@
       }
     }
   },
+  "gpt-6.2-astra": {
+    "all": [
+      "Australia East",
+      "Brazil South",
+      "Canada Central",
+      "Canada East",
+      "Central US",
+      "East US",
+      "France Central",
+      "Germany West Central",
+      "Italy North",
+      "Japan East",
+      "Korea Central",
+      "North Central US",
+      "Norway East",
+      "Poland Central",
+      "South Africa North",
+      "South Central US",
+      "South India",
+      "Southeast Asia",
+      "Spain Central",
+      "Sweden Central",
+      "Switzerland North",
+      "Switzerland West",
+      "UAE North",
+      "UK South",
+      "West Europe",
+      "West US",
+      "West US 3"
+    ],
+    "skus": {
+      "datazone-standard": {
+        "label": "Datazone standard",
+        "regions": [
+          "Australia East",
+          "Central US",
+          "East US",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Central US",
+          "South India",
+          "Southeast Asia",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "West Europe",
+          "West US",
+          "West US 3"
+        ]
+      },
+      "standard-global": {
+        "label": "Standard global deployments",
+        "regions": [
+          "Australia East",
+          "Brazil South",
+          "Canada Central",
+          "Canada East",
+          "Central US",
+          "East US",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Africa North",
+          "South Central US",
+          "South India",
+          "Southeast Asia",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "Switzerland West",
+          "UAE North",
+          "UK South",
+          "West Europe",
+          "West US",
+          "West US 3"
+        ]
+      }
+    }
+  },
+  "gpt-6.2-sol": {
+    "all": [
+      "Australia East",
+      "Brazil South",
+      "Canada Central",
+      "Canada East",
+      "Central US",
+      "East US",
+      "France Central",
+      "Germany West Central",
+      "Italy North",
+      "Japan East",
+      "Korea Central",
+      "North Central US",
+      "Norway East",
+      "Poland Central",
+      "South Africa North",
+      "South Central US",
+      "South India",
+      "Southeast Asia",
+      "Spain Central",
+      "Sweden Central",
+      "Switzerland North",
+      "Switzerland West",
+      "UAE North",
+      "UK South",
+      "West Europe",
+      "West US",
+      "West US 3",
+      "usgovarizona",
+      "usgovvirginia"
+    ],
+    "skus": {
+      "datazone-provisioned-managed-gov": {
+        "label": "Datazone Provisioned Managed Gov",
+        "regions": [
+          "usgovarizona",
+          "usgovvirginia"
+        ]
+      },
+      "datazone-standard": {
+        "label": "Datazone standard",
+        "regions": [
+          "Australia East",
+          "Central US",
+          "East US",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Central US",
+          "South India",
+          "Southeast Asia",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "West Europe",
+          "West US",
+          "West US 3"
+        ]
+      },
+      "datazone-standard-gov": {
+        "label": "Datazone Standard Gov",
+        "regions": [
+          "usgovarizona",
+          "usgovvirginia"
+        ]
+      },
+      "standard-global": {
+        "label": "Standard global deployments",
+        "regions": [
+          "Australia East",
+          "Brazil South",
+          "Canada Central",
+          "Canada East",
+          "Central US",
+          "East US",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Africa North",
+          "South Central US",
+          "South India",
+          "Southeast Asia",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "Switzerland West",
+          "UAE North",
+          "UK South",
+          "West Europe",
+          "West US",
+          "West US 3"
+        ]
+      }
+    }
+  },
+  "gpt-6.3-astra": {
+    "all": [
+      "Australia East",
+      "Brazil South",
+      "Canada Central",
+      "Canada East",
+      "Central US",
+      "East US",
+      "East US 2",
+      "France Central",
+      "Germany West Central",
+      "Italy North",
+      "Japan East",
+      "Korea Central",
+      "North Central US",
+      "Norway East",
+      "Poland Central",
+      "South Africa North",
+      "South Central US",
+      "South India",
+      "Southeast Asia",
+      "Spain Central",
+      "Sweden Central",
+      "Switzerland North",
+      "Switzerland West",
+      "UAE North",
+      "UK South",
+      "West Europe",
+      "West US",
+      "West US 3"
+    ],
+    "skus": {
+      "datazone-standard": {
+        "label": "Datazone standard",
+        "regions": [
+          "Australia East",
+          "Central US",
+          "East US",
+          "East US 2",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Central US",
+          "South India",
+          "Southeast Asia",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "West Europe",
+          "West US",
+          "West US 3"
+        ]
+      },
+      "standard-global": {
+        "label": "Standard global deployments",
+        "regions": [
+          "Australia East",
+          "Brazil South",
+          "Canada Central",
+          "Canada East",
+          "Central US",
+          "East US",
+          "East US 2",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Africa North",
+          "South Central US",
+          "South India",
+          "Southeast Asia",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "Switzerland West",
+          "UAE North",
+          "UK South",
+          "West Europe",
+          "West US",
+          "West US 3"
+        ]
+      }
+    }
+  },
   "gpt-audio": {
     "all": [
       "Central US",
@@ -12299,27 +12673,6 @@
       }
     }
   },
-  "gpt-image-1": {
-    "all": [
-      "East US 2",
-      "Poland Central",
-      "Sweden Central",
-      "UAE North",
-      "West US 3"
-    ],
-    "skus": {
-      "standard-global": {
-        "label": "Standard global deployments",
-        "regions": [
-          "East US 2",
-          "Poland Central",
-          "Sweden Central",
-          "UAE North",
-          "West US 3"
-        ]
-      }
-    }
-  },
   "gpt-image-1-mini": {
     "all": [
       "East US 2",
@@ -12448,6 +12801,48 @@
       }
     }
   },
+  "gpt-image-2.6-flare": {
+    "all": [
+      "East US 2",
+      "Poland Central",
+      "Sweden Central",
+      "UAE North",
+      "West US 3"
+    ],
+    "skus": {
+      "standard-global": {
+        "label": "Standard global deployments",
+        "regions": [
+          "East US 2",
+          "Poland Central",
+          "Sweden Central",
+          "UAE North",
+          "West US 3"
+        ]
+      }
+    }
+  },
+  "gpt-image-2.6-sunburst": {
+    "all": [
+      "East US 2",
+      "Poland Central",
+      "Sweden Central",
+      "UAE North",
+      "West US 3"
+    ],
+    "skus": {
+      "standard-global": {
+        "label": "Standard global deployments",
+        "regions": [
+          "East US 2",
+          "Poland Central",
+          "Sweden Central",
+          "UAE North",
+          "West US 3"
+        ]
+      }
+    }
+  },
   "gpt-live-1": {
     "all": [
       "Canada Central",
@@ -12460,6 +12855,49 @@
       "West US 3"
     ],
     "skus": {
+      "datazone-standard": {
+        "label": "Datazone standard",
+        "regions": [
+          "Central US",
+          "East US 2",
+          "West US 3"
+        ]
+      },
+      "standard-global": {
+        "label": "Standard global deployments",
+        "regions": [
+          "Canada Central",
+          "Central US",
+          "East US 2",
+          "France Central",
+          "South India",
+          "Sweden Central",
+          "UAE North",
+          "West US 3"
+        ]
+      }
+    }
+  },
+  "gpt-live-1.1": {
+    "all": [
+      "Canada Central",
+      "Central US",
+      "East US 2",
+      "France Central",
+      "South India",
+      "Sweden Central",
+      "UAE North",
+      "West US 3"
+    ],
+    "skus": {
+      "datazone-standard": {
+        "label": "Datazone standard",
+        "regions": [
+          "Central US",
+          "East US 2",
+          "West US 3"
+        ]
+      },
       "standard-global": {
         "label": "Standard global deployments",
         "regions": [
@@ -12487,6 +12925,14 @@
       "West US 3"
     ],
     "skus": {
+      "datazone-standard": {
+        "label": "Datazone standard",
+        "regions": [
+          "Central US",
+          "East US 2",
+          "West US 3"
+        ]
+      },
       "standard-global": {
         "label": "Standard global deployments",
         "regions": [
@@ -12763,6 +13209,14 @@
       "West US 3"
     ],
     "skus": {
+      "datazone-standard": {
+        "label": "Datazone standard",
+        "regions": [
+          "Central US",
+          "East US 2",
+          "West US 3"
+        ]
+      },
       "standard-global": {
         "label": "Standard global deployments",
         "regions": [
@@ -13904,6 +14358,225 @@
       }
     }
   },
+  "muse-ember-1.1": {
+    "all": [
+      "Australia East",
+      "Brazil South",
+      "Canada Central",
+      "Canada East",
+      "Central US",
+      "East US",
+      "East US 2",
+      "France Central",
+      "Germany West Central",
+      "Italy North",
+      "Japan East",
+      "Japan West",
+      "Korea Central",
+      "North Central US",
+      "Norway East",
+      "Poland Central",
+      "South Africa North",
+      "South Central US",
+      "South India",
+      "Spain Central",
+      "Sweden Central",
+      "Switzerland North",
+      "Switzerland West",
+      "UAE North",
+      "UK South",
+      "UK West",
+      "West Central US",
+      "West Europe",
+      "West US",
+      "West US 2",
+      "West US 3"
+    ],
+    "skus": {
+      "marketplace-deployments-standard": {
+        "label": "Marketplace Deployments Standard",
+        "regions": [
+          "Australia East",
+          "Brazil South",
+          "Canada Central",
+          "Canada East",
+          "Central US",
+          "East US",
+          "East US 2",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Japan West",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Africa North",
+          "South Central US",
+          "South India",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "Switzerland West",
+          "UAE North",
+          "UK South",
+          "UK West",
+          "West Central US",
+          "West Europe",
+          "West US",
+          "West US 2",
+          "West US 3"
+        ]
+      }
+    }
+  },
+  "muse-spark-1.3": {
+    "all": [
+      "Australia East",
+      "Brazil South",
+      "Canada Central",
+      "Canada East",
+      "Central US",
+      "East US",
+      "East US 2",
+      "France Central",
+      "Germany West Central",
+      "Italy North",
+      "Japan East",
+      "Japan West",
+      "Korea Central",
+      "North Central US",
+      "Norway East",
+      "Poland Central",
+      "South Africa North",
+      "South Central US",
+      "South India",
+      "Spain Central",
+      "Sweden Central",
+      "Switzerland North",
+      "Switzerland West",
+      "UAE North",
+      "UK South",
+      "UK West",
+      "West Central US",
+      "West Europe",
+      "West US",
+      "West US 2",
+      "West US 3"
+    ],
+    "skus": {
+      "marketplace-deployments-standard": {
+        "label": "Marketplace Deployments Standard",
+        "regions": [
+          "Australia East",
+          "Brazil South",
+          "Canada Central",
+          "Canada East",
+          "Central US",
+          "East US",
+          "East US 2",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Japan West",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Africa North",
+          "South Central US",
+          "South India",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "Switzerland West",
+          "UAE North",
+          "UK South",
+          "UK West",
+          "West Central US",
+          "West Europe",
+          "West US",
+          "West US 2",
+          "West US 3"
+        ]
+      }
+    }
+  },
+  "muse-wonder-1.0": {
+    "all": [
+      "Australia East",
+      "Brazil South",
+      "Canada Central",
+      "Canada East",
+      "Central US",
+      "East US",
+      "East US 2",
+      "France Central",
+      "Germany West Central",
+      "Italy North",
+      "Japan East",
+      "Japan West",
+      "Korea Central",
+      "North Central US",
+      "Norway East",
+      "Poland Central",
+      "South Africa North",
+      "South Central US",
+      "South India",
+      "Spain Central",
+      "Sweden Central",
+      "Switzerland North",
+      "Switzerland West",
+      "UAE North",
+      "UK South",
+      "UK West",
+      "West Central US",
+      "West Europe",
+      "West US",
+      "West US 2",
+      "West US 3"
+    ],
+    "skus": {
+      "marketplace-deployments-standard": {
+        "label": "Marketplace Deployments Standard",
+        "regions": [
+          "Australia East",
+          "Brazil South",
+          "Canada Central",
+          "Canada East",
+          "Central US",
+          "East US",
+          "East US 2",
+          "France Central",
+          "Germany West Central",
+          "Italy North",
+          "Japan East",
+          "Japan West",
+          "Korea Central",
+          "North Central US",
+          "Norway East",
+          "Poland Central",
+          "South Africa North",
+          "South Central US",
+          "South India",
+          "Spain Central",
+          "Sweden Central",
+          "Switzerland North",
+          "Switzerland West",
+          "UAE North",
+          "UK South",
+          "UK West",
+          "West Central US",
+          "West Europe",
+          "West US",
+          "West US 2",
+          "West US 3"
+        ]
+      }
+    }
+  },
   "o1": {
     "all": [
       "Australia East",
@@ -13960,16 +14633,11 @@
           "Central US",
           "East US",
           "East US 2",
-          "France Central",
           "Germany West Central",
-          "Italy North",
           "North Central US",
           "Poland Central",
-          "South Central US",
           "Spain Central",
           "Sweden Central",
-          "West Europe",
-          "West US",
           "West US 3"
         ]
       },
@@ -14013,48 +14681,6 @@
           "Japan East",
           "UAE North",
           "UK South",
-          "West US 3"
-        ]
-      },
-      "standard-global": {
-        "label": "Standard global deployments",
-        "regions": [
-          "Australia East",
-          "Brazil South",
-          "Canada East",
-          "Central US",
-          "East US",
-          "East US 2",
-          "France Central",
-          "Germany West Central",
-          "Italy North",
-          "Japan East",
-          "Korea Central",
-          "North Central US",
-          "Norway East",
-          "Poland Central",
-          "South Africa North",
-          "South Central US",
-          "South India",
-          "Spain Central",
-          "Sweden Central",
-          "Switzerland North",
-          "UAE North",
-          "UK South",
-          "West Europe",
-          "West US",
-          "West US 3"
-        ]
-      },
-      "standard-models": {
-        "label": "Standard (all)",
-        "regions": [
-          "East US",
-          "East US 2",
-          "North Central US",
-          "South Central US",
-          "Sweden Central",
-          "West US",
           "West US 3"
         ]
       }
@@ -14114,19 +14740,9 @@
       "datazone-standard": {
         "label": "Datazone standard",
         "regions": [
-          "Central US",
-          "East US",
           "East US 2",
-          "France Central",
-          "Germany West Central",
-          "Italy North",
           "North Central US",
-          "Poland Central",
-          "South Central US",
-          "Spain Central",
           "Sweden Central",
-          "West Europe",
-          "West US",
           "West US 3"
         ]
       },
@@ -14220,52 +14836,6 @@
           "West US",
           "West US 3"
         ]
-      },
-      "standard-global": {
-        "label": "Standard global deployments",
-        "regions": [
-          "Australia East",
-          "Brazil South",
-          "Canada East",
-          "Central US",
-          "East US",
-          "East US 2",
-          "France Central",
-          "Germany West Central",
-          "Italy North",
-          "Japan East",
-          "Korea Central",
-          "North Central US",
-          "Norway East",
-          "Poland Central",
-          "South Africa North",
-          "South Central US",
-          "South India",
-          "Southeast Asia",
-          "Spain Central",
-          "Sweden Central",
-          "Switzerland North",
-          "UAE North",
-          "UK South",
-          "West Europe",
-          "West US",
-          "West US 3"
-        ]
-      }
-    }
-  },
-  "o3-deep-research": {
-    "all": [
-      "Norway East",
-      "West US"
-    ],
-    "skus": {
-      "standard-global": {
-        "label": "Standard global deployments",
-        "regions": [
-          "Norway East",
-          "West US"
-        ]
       }
     }
   },
@@ -14331,19 +14901,9 @@
       "datazone-standard": {
         "label": "Datazone standard",
         "regions": [
-          "Central US",
-          "East US",
           "East US 2",
-          "France Central",
-          "Germany West Central",
-          "Italy North",
           "North Central US",
-          "Poland Central",
-          "South Central US",
-          "Spain Central",
           "Sweden Central",
-          "West Europe",
-          "West US",
           "West US 3"
         ]
       },
@@ -14445,48 +15005,10 @@
       "standard-global": {
         "label": "Standard global deployments",
         "regions": [
-          "Australia East",
-          "Brazil South",
-          "Canada East",
-          "Central US",
-          "East US",
           "East US 2",
-          "France Central",
-          "Germany West Central",
-          "Italy North",
-          "Japan East",
-          "Korea Central",
           "North Central US",
-          "Norway East",
-          "Poland Central",
-          "South Africa North",
-          "South Central US",
-          "South India",
-          "Spain Central",
           "Sweden Central",
-          "Switzerland North",
-          "UAE North",
-          "UK South",
-          "West Europe",
-          "West US",
           "West US 3"
-        ]
-      }
-    }
-  },
-  "o3-pro": {
-    "all": [
-      "Central US",
-      "East US 2",
-      "Sweden Central"
-    ],
-    "skus": {
-      "standard-global": {
-        "label": "Standard global deployments",
-        "regions": [
-          "Central US",
-          "East US 2",
-          "Sweden Central"
         ]
       }
     }
@@ -14527,25 +15049,6 @@
       "datazone-provisioned-managed": {
         "label": "Datazone provisioned managed",
         "regions": [
-          "East US",
-          "East US 2",
-          "France Central",
-          "Germany West Central",
-          "Italy North",
-          "North Central US",
-          "Poland Central",
-          "South Central US",
-          "Spain Central",
-          "Sweden Central",
-          "West Europe",
-          "West US",
-          "West US 3"
-        ]
-      },
-      "datazone-standard": {
-        "label": "Datazone standard",
-        "regions": [
-          "Central US",
           "East US",
           "East US 2",
           "France Central",
@@ -14652,64 +15155,6 @@
           "West Europe",
           "West US",
           "West US 3"
-        ]
-      },
-      "standard-global": {
-        "label": "Standard global deployments",
-        "regions": [
-          "Australia East",
-          "Brazil South",
-          "Canada East",
-          "Central US",
-          "East US",
-          "East US 2",
-          "France Central",
-          "Germany West Central",
-          "Italy North",
-          "Japan East",
-          "Korea Central",
-          "North Central US",
-          "Norway East",
-          "Poland Central",
-          "South Africa North",
-          "South Central US",
-          "South India",
-          "Southeast Asia",
-          "Spain Central",
-          "Sweden Central",
-          "Switzerland North",
-          "UAE North",
-          "UK South",
-          "West Europe",
-          "West US",
-          "West US 3"
-        ]
-      },
-      "standard-models": {
-        "label": "Standard (all)",
-        "regions": [
-          "East US",
-          "East US 2",
-          "North Central US",
-          "South Central US",
-          "Sweden Central",
-          "West US",
-          "West US 3"
-        ]
-      }
-    }
-  },
-  "sora-2": {
-    "all": [
-      "East US 2",
-      "Sweden Central"
-    ],
-    "skus": {
-      "standard-global": {
-        "label": "Standard global deployments",
-        "regions": [
-          "East US 2",
-          "Sweden Central"
         ]
       }
     }

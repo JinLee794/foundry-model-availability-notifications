@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-15T14:33:00Z",
+  "fetched_at": "2026-12-23T01:38:50Z",
   "source": "https://prices.azure.com/api/retail/prices",
   "marketplace_source": "https://catalogapi.azure.com/offers",
   "region": "eastus2",
@@ -328,23 +328,6 @@
         "cached": 0.1,
         "in": 2.0,
         "out": 10.0
-      }
-    },
-    "codex-mini": {
-      "datazone": {
-        "cached": 0.413,
-        "in": 1.65,
-        "out": 6.6
-      },
-      "regional": {
-        "out": 6.6,
-        "cached": 0.413,
-        "in": 1.65
-      },
-      "global": {
-        "cached": 0.375,
-        "in": 1.5,
-        "out": 6.0
       }
     },
     "cohere-command-a": {
@@ -804,6 +787,42 @@
         "out": 10.0
       }
     },
+    "gpt-6.2-astra": {
+      "datazone": {
+        "out": 44.0,
+        "cached": 0.44,
+        "in": 8.8
+      },
+      "global": {
+        "cached": 0.4,
+        "out": 40.0,
+        "in": 8.0
+      }
+    },
+    "gpt-6.2-sol": {
+      "global": {
+        "in": 2.0,
+        "cached": 0.1,
+        "out": 10.0
+      },
+      "datazone": {
+        "cached": 0.11,
+        "out": 11.0,
+        "in": 2.2
+      }
+    },
+    "gpt-6.3-astra": {
+      "global": {
+        "out": 40.0,
+        "in": 8.0,
+        "cached": 0.4
+      },
+      "datazone": {
+        "in": 8.8,
+        "out": 44.0,
+        "cached": 0.44
+      }
+    },
     "gpt-chat-latest": {
       "global": {
         "cached": 0.5,
@@ -902,6 +921,27 @@
         "out": 7.5
       }
     },
+    "muse-ember-1.1": {
+      "global": {
+        "cached": 0.002,
+        "in": 0.07,
+        "out": 0.35
+      }
+    },
+    "muse-spark-1.3": {
+      "global": {
+        "cached": 0.15,
+        "in": 1.25,
+        "out": 4.25
+      }
+    },
+    "muse-wonder-1.0": {
+      "global": {
+        "cached": 0.2,
+        "in": 4.0,
+        "out": 20.0
+      }
+    },
     "o1": {
       "regional": {
         "cached": 8.25,
@@ -944,18 +984,6 @@
         "out": 8.8
       }
     },
-    "o3-deep-research": {
-      "datazone": {
-        "cached": 2.75,
-        "in": 11.0,
-        "out": 44.0
-      },
-      "global": {
-        "out": 40.0,
-        "in": 10.0,
-        "cached": 2.5
-      }
-    },
     "o3-mini": {
       "regional": {
         "cached": 0.605,
@@ -975,14 +1003,6 @@
         "in": 1.1,
         "batch_in": 0.55,
         "cached": 0.55
-      }
-    },
-    "o3-pro": {
-      "global": {
-        "batch_in": 10.0,
-        "out": 80.0,
-        "in": 20.0,
-        "batch_out": 40.0
       }
     },
     "o4-mini": {
@@ -1122,13 +1142,6 @@
       "text_in": 0.6,
       "text_out": 2.4
     },
-    "gpt-image-1": {
-      "text_in": 5.0,
-      "image_in": 10.0,
-      "cached_text": 1.25,
-      "cached_image": 2.5,
-      "image_out": 40.0
-    },
     "gpt-image-1-mini": {
       "text_in": 2.0,
       "image_in": 2.5,
@@ -1225,9 +1238,6 @@
     "gpt-realtime-whisper": {
       "per_hour": 1.02
     },
-    "sora-2": {
-      "per_second": 0.1
-    },
     "tts": {
       "per_1m_chars": 15.0
     },
@@ -1253,7 +1263,10 @@
     "claude-sonnet-4-5": "marketplace",
     "claude-sonnet-4-6": "marketplace",
     "claude-sonnet-5": "marketplace",
-    "claude-sonnet-5-5": "marketplace"
+    "claude-sonnet-5-5": "marketplace",
+    "muse-ember-1.1": "marketplace",
+    "muse-spark-1.3": "marketplace",
+    "muse-wonder-1.0": "marketplace"
   },
   "ptu": {
     "hourly": {
@@ -1275,10 +1288,19 @@
     }
   },
   "unmatched_meters": [
+    "Azure Baseten Models: GLM 5.3",
+    "Azure Baseten Models: GLM 5.3 Flash",
+    "Azure Baseten Models: GLM 5.4",
+    "Azure Baseten Models: Kimi K3",
+    "Azure Baseten Models: Kimi K3.1",
+    "Azure Baseten Models: Kimi K3.1 Pro",
+    "Azure Baseten Models: V4.1 Flash1017",
     "Azure Deepseek Models: deepseek R1",
     "Azure Deepseek Models: deepseek V3",
     "Azure Deepseek Models: deepseek V3.1",
     "Azure Deepseek Models: deepseek V4.1 Flash",
+    "Azure Deepseek Models: deepseek V4.1 Flash1017",
+    "Azure Deepseek Models: deepseek V4.1Flash",
     "Azure Grok Models: Grok 3",
     "Azure Grok Models: Grok 3 Mini",
     "Azure Grok Models: Grok 4",
@@ -1289,6 +1311,7 @@
     "Azure Kimi: kimi K2 Thinking",
     "Azure Kimi: kimi Model 6",
     "Azure Kimi: kimi Model 7",
+    "Azure Mistral Models: Large 4",
     "Azure OpenAI GPT5: GPT 5 Chat",
     "Azure OpenAI GPT5: GPT 5.1 chat",
     "Azure OpenAI GPT5: GPT 5.2 chat",
@@ -1297,6 +1320,8 @@
     "Azure OpenAI GPT5: gpt 5.3 chat",
     "Azure OpenAI GPT6: gpt 61 terra",
     "Azure OpenAI OSS Models: gpt oss 120B",
+    "Azure OpenAI Reasoning: codex mini",
+    "Azure OpenAI Reasoning: o3 deep research",
     "Azure OpenAI: Az GPT4 Turbo 128K",
     "Azure OpenAI: gpt 35 trb16K 125",
     "Azure OpenAI: gpt 35 turbo 16K",
@@ -1311,6 +1336,7 @@
     "Azure OpenAI: o1 mini",
     "Azure OpenAI: o1 preview",
     "Azure OpenAI: o1 pro",
+    "Azure OpenAI: o3 pro",
     "Azure Phi Models: Phi 3 Medium 128K Instruct",
     "Azure Phi Models: Phi 3 Medium 4K Instruct",
     "Azure Phi Models: Phi 3 Mini 128K Instruct",
@@ -1321,8 +1347,14 @@
     "Azure Phi Models: Phi 3.5 MoE Instruct",
     "Azure Phi Models: Phi 3.5 V 128K Instruct",
     "Azure Phi Models: Phi 4 reasoning plus",
+    "FT Models: GPT OSS 120b Prefill",
+    "FT Models: Muse Glimmer Prefill",
+    "FT Models: Qwen36 35b Prefill",
+    "FT Models: Qwen38 27b Prefill",
+    "MAI Models: MAI Code 2 Flash",
     "MAI Models: MAI Cyber 1 Flash",
     "MAI Models: mai Code 1.1 Flash",
-    "MAI Models: mai Cyber 1.1"
+    "MAI Models: mai Cyber 1.1",
+    "MAI Models: mai Cyber 2 Flash"
   ]
 }
