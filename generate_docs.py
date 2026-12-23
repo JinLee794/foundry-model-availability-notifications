@@ -129,13 +129,29 @@ def load_snapshot(path: Path) -> Dict[str, dict]:
 STALE_AFTER_DAYS = 3
 
 
-def availability_date_note(status: Dict, today: datetime) -> str:
+def last_check(status: Dict, today: datetime) -> Tuple[Optional[datetime], int]:
     """When the availability data was read from Microsoft Learn, which is not when this page was built."""
     checked = status.get("checked_at")
     if not checked:
-        return "Date of the last availability check not recorded"
+        return None, 0
     checked_at = datetime.fromisoformat(checked).replace(tzinfo=None)
-    days = (today - checked_at).days
+    return checked_at, (today - checked_at).days
+
+
+def freshness_badge(status: Dict, today: datetime) -> str:
+    checked_at, days = last_check(status, today)
+    if checked_at is None:
+        return ""
+    date = f"{checked_at:%b} {checked_at.day}, {checked_at:%Y}"
+    stale = days >= STALE_AFTER_DAYS
+    label = f"Out of date · last checked {date}" if stale else f"Live · checked {date}"
+    return f'<p class="dash-eyebrow"><span class="dash-freshness__dot{" is-stale" if stale else ""}"></span>{label}</p>'
+
+
+def availability_date_note(status: Dict, today: datetime) -> str:
+    checked_at, days = last_check(status, today)
+    if checked_at is None:
+        return "Date of the last availability check not recorded"
     note = f"Availability checked {checked_at:%Y-%m-%d %H:%M} UTC"
     if days >= STALE_AFTER_DAYS:
         note = f"<strong>{note}, {days} days ago. Newer models and regions are missing</strong>"
@@ -2860,7 +2876,7 @@ hide:
 <section class="dash-hero">
     <div class="dash-hero__head">
         <div>
-            <p class="dash-eyebrow"><span class="dash-freshness__dot"></span>Live · updated {today:%b} {today.day}, {today:%Y}</p>
+            {freshness_badge(load_snapshot(STATUS_PATH), today)}
             <h1 class="dash-title">Foundry Model Availability</h1>
             <p class="dash-lede">Where every model runs, how you can deploy it, and when it retires.</p>
         </div>
@@ -3443,7 +3459,7 @@ hide:
 
 {chr(10).join(sections)}
 
-<p class="dash-footnote">Not sure which deployment type you need? See <a href="../ptu/">Deployment types &amp; PTU</a>. Last updated {datetime.utcnow():%Y-%m-%d %H:%M UTC}.</p>
+<p class="dash-footnote">Not sure which deployment type you need? See <a href="../ptu/">Deployment types &amp; PTU</a>. {availability_date_note(load_snapshot(STATUS_PATH), datetime.utcnow())}.</p>
 """
 
 

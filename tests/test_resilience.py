@@ -10,7 +10,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / ".region-watch")]
 import diff_regions as watch
-from generate_docs import availability_date_note
+from generate_docs import availability_date_note, freshness_badge
 
 MATRIX = {"name": "matrix", "url": "https://learn/matrix", "heading": "h2", "sections": {"global standard": "standard-global"}}
 ROUTER = {"name": "router", "url": "https://learn/router", "kind": "type_columns", "model": "model-router",
@@ -79,6 +79,8 @@ class Status(unittest.TestCase):
         self.assertEqual(availability_date_note(status, datetime(2026, 11, 18)), "Availability checked 2026-11-17 15:36 UTC")
         self.assertIn("35 days ago", availability_date_note(status, datetime(2026, 12, 23)))
         self.assertIn("not recorded", availability_date_note({}, datetime(2026, 12, 23)))
+        self.assertIn("Live · checked Nov 17, 2026", freshness_badge(status, datetime(2026, 11, 18)))
+        self.assertIn("Out of date · last checked Nov 17, 2026", freshness_badge(status, datetime(2026, 12, 23)))
 
 
 if __name__ == "__main__":

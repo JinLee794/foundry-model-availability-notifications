@@ -1891,6 +1891,11 @@ table.dataTable tbody tr:hover,
   box-shadow: 0 0 0 0 color-mix(in srgb, var(--fm-success) 60%, transparent);
   animation: fm-pulse 2.4s ease-out infinite;
 }
+
+.md-typeset .dash-freshness__dot.is-stale {
+  background: var(--fm-danger, #dc2626);
+  animation: none;
+}
 @keyframes fm-pulse {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fm-success) 55%, transparent); }
   70%, 100% { box-shadow: 0 0 0 0.45rem transparent; }
