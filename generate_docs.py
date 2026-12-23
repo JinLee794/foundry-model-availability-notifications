@@ -120,6 +120,11 @@ def sku_category_badge(cat: str, extra_title: str = "") -> str:
     return f'<span class="sku-badge sku-{cat.lower()}"{tooltip_attr}>{cat}</span>'
 
 
+def load_optional(path: Path) -> Dict[str, dict]:
+    """A file the watch writes on its first run, so a new copy builds before then."""
+    return load_snapshot(path) if path.exists() else {}
+
+
 def load_snapshot(path: Path) -> Dict[str, dict]:
     """Load a JSON snapshot from disk."""
     with path.open(encoding="utf-8") as fh:
@@ -2890,7 +2895,7 @@ hide:
 <section class="dash-hero">
     <div class="dash-hero__head">
         <div>
-            {freshness_badge(load_snapshot(STATUS_PATH), today)}
+            {freshness_badge(load_optional(STATUS_PATH), today)}
             <h1 class="dash-title">Foundry Model Availability</h1>
             <p class="dash-lede">Where every model runs, how you can deploy it, and when it retires.</p>
         </div>
@@ -2948,7 +2953,7 @@ hide:
     </nav>
 </div>
 
-<p class="dash-footnote">{availability_date_note(load_snapshot(STATUS_PATH), today)}{source_note}. Validate active deployments with the Models API and Azure Service Health.</p>
+<p class="dash-footnote">{availability_date_note(load_optional(STATUS_PATH), today)}{source_note}. Validate active deployments with the Models API and Azure Service Health.</p>
 """
 
 
@@ -3283,7 +3288,7 @@ def render_lifecycle_countdown() -> str:
 def generate_lifecycle_page(lifecycles: Dict[str, Dict], retirement_data: Dict, availability_bits: Dict[str, Dict[str, int]], today: datetime) -> str:
     """Plain-language guide to how Foundry model lifecycles and retirements work."""
     counts = lifecycle_stage_counts(lifecycles)
-    coverage, unnamed = build_replacement_coverage(retirement_data, availability_bits, today, build_version_bits(load_snapshot(SOURCES_PATH)))
+    coverage, unnamed = build_replacement_coverage(retirement_data, availability_bits, today, build_version_bits(load_optional(SOURCES_PATH)))
     example = next((g for g in coverage if any(r["auto"] for r in g["rows"])), None)
     old, new = (example["old"], example["new"]) if example else ("gpt-4.1", "gpt-5")
     version = example["versions"][0] if example and example["versions"] else ""
@@ -3497,7 +3502,7 @@ hide:
 
 {chr(10).join(sections)}
 
-<p class="dash-footnote">Not sure which deployment type you need? See <a href="../ptu/">Deployment types &amp; PTU</a>. {availability_date_note(load_snapshot(STATUS_PATH), datetime.utcnow())}.</p>
+<p class="dash-footnote">Not sure which deployment type you need? See <a href="../ptu/">Deployment types &amp; PTU</a>. {availability_date_note(load_optional(STATUS_PATH), datetime.utcnow())}.</p>
 """
 
 
