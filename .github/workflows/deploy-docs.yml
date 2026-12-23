@@ -30,7 +30,8 @@ on:
       - 'mkdocs.yml'
       - 'generate_docs.py'
       - '.region-watch/**'
-      - '.github/workflows/deploy-docs.yml'
+      - 'tests/**'
+      - '.github/workflows/**'
 
 permissions:
   contents: read
@@ -58,6 +59,12 @@ jobs:
       - name: Install dependencies
         run: |
           pip install mkdocs mkdocs-material
+
+      - name: Test the region watch
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          pip install requests
+          python -m unittest discover tests
 
       - name: Generate docs from snapshot
         run: python generate_docs.py

@@ -61,7 +61,7 @@ LEARN_SOURCES = [
     # The pages below list deployment types as table columns instead of regions.
     {
         "name": "model-router",
-        "url": LEARN_BASE + "openai/concepts/model-router",
+        "url": LEARN_BASE + "openai/concepts/model-router-models",
         "kind": "type_columns",
         "within_h2": "supported regions",
         "model": "model-router",
@@ -422,22 +422,40 @@ def extract_type_columns_models(markdown: str, source: dict, global_regions: set
     return result
 
 
-def build_current_snapshot(sources: list) -> dict:
-    """Scrape every source. Raises if a page can't be fetched or yields no models, so a
-    partial scrape is never mistaken for models disappearing."""
-    combined = defaultdict(lambda: defaultdict(set))
+def build_current_snapshot(sources: list, last_read: Optional[dict] = None) -> tuple:
+    """Scrape every source. Returns (snapshot, read, failed): what each source said, and the error
+    of each one that could not be read.
 
-    def merge(source: dict, by_sku: dict) -> None:
-        if not any(by_sku.values()):
-            raise RuntimeError(f"No model availability tables parsed from {source['url']}")
-        for sku, models in by_sku.items():
+    One page that moved or changed shape must not silence the others, and must not read as models
+    disappearing either. So a failed source repeats what it said last time (last_read) and is
+    reported instead. Raises when a source fails with nothing to repeat, or when all of them fail."""
+    combined = defaultdict(lambda: defaultdict(set))
+    read = {}
+    failed = {}
+
+    def scrape(source: dict, extract) -> None:
+        name = source["name"]
+        try:
+            by_sku = extract(fetch_markdown(source["url"]))
+            if not any(by_sku.values()):
+                raise RuntimeError(f"No model availability tables parsed from {source['url']}")
+            read[name] = {
+                sku: {model: sorted(regions) for model, regions in models.items()} for sku, models in by_sku.items()
+            }
+        except Exception as exc:
+            if name not in (last_read or {}):
+                raise
+            failed[name] = str(exc)
+            read[name] = last_read[name]
+            print(f"Warning: {name}: {exc}. Repeating what it said last time.", file=sys.stderr)
+        for sku, models in read[name].items():
             for model, regions in models.items():
                 combined[model][sku].update(regions)
 
     # Region-matrix pages first: they define the Global Standard footprint used by type_columns pages.
     for source in sources:
         if source.get("kind", "matrix") == "matrix":
-            merge(source, extract_source_models(fetch_markdown(source["url"]), source))
+            scrape(source, lambda markdown, source=source: extract_source_models(markdown, source))
     global_regions = {
         region
         for skus in combined.values()
@@ -446,8 +464,9 @@ def build_current_snapshot(sources: list) -> dict:
     }
     for source in sources:
         if source.get("kind") == "type_columns":
-            markdown = fetch_markdown(source["url"])
-            merge(source, extract_type_columns_models(markdown, source, global_regions))
+            scrape(source, lambda markdown, source=source: extract_type_columns_models(markdown, source, global_regions))
+    if len(failed) == len(sources):
+        raise RuntimeError("; ".join(failed.values()))
 
     result = {}
     for model in sorted(combined.keys(), key=str.lower):
@@ -469,7 +488,21 @@ def build_current_snapshot(sources: list) -> dict:
             "all": sorted(all_regions),
             "skus": formatted_skus,
         }
-    return result
+    return result, read, failed
+
+def write_status(path: str, now: str, failed: dict) -> None:
+    """When availability was last read, and which sources could not be, since when."""
+    previous = load_snapshot(path).get("failed_sources", {})
+    status = {
+        "checked_at": now,
+        "failed_sources": {
+            name: {"since": previous.get(name, {}).get("since", now), "error": error}
+            for name, error in sorted(failed.items())
+        },
+    }
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(status, handle, indent=2)
+        handle.write("\n")
 
 def _history_filename(now: datetime) -> str:
     base = now.strftime("%Y%m%dT%H%M%S")
@@ -596,13 +629,15 @@ def diff(old: dict, new: dict) -> dict:
     return changes
 
 def main() -> int:
+    snap_path = ".region-watch/regions_snapshot.json"
+    sources_path = ".region-watch/sources.json"
+    baseline = load_snapshot(snap_path)
     try:
-        current = filter_models(build_current_snapshot(LEARN_SOURCES))
+        current, read, failed = build_current_snapshot(LEARN_SOURCES, load_snapshot(sources_path))
+        current = filter_models(current)
     except Exception as exc:
         print(f"Error: could not build region snapshot: {exc}", file=sys.stderr)
         return 1
-    snap_path = ".region-watch/regions_snapshot.json"
-    baseline = load_snapshot(snap_path)
 
     if not current:
         print("Error: scrape returned no models; leaving snapshot unchanged.", file=sys.stderr)
@@ -631,6 +666,7 @@ def main() -> int:
         "changes": changes,
         "current": current,
         "files": file_names,
+        "failed_sources": failed,
     }
     print(json.dumps(output, indent=2))
 
@@ -670,6 +706,9 @@ def main() -> int:
     os.makedirs(".region-watch", exist_ok=True)
     with open(snap_path, "w", encoding="utf-8") as handle:
         json.dump(current, handle, indent=2, sort_keys=True)
+    with open(sources_path, "w", encoding="utf-8") as handle:
+        json.dump(read, handle, indent=1, sort_keys=True)
+    write_status(".region-watch/status.json", timestamp_iso, failed)
 
     return 0
 

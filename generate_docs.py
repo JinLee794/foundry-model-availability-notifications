@@ -15,6 +15,7 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 REGION_WATCH_DIR = HERE / ".region-watch"
 SNAPSHOT_PATH = REGION_WATCH_DIR / "regions_snapshot.json"
+STATUS_PATH = REGION_WATCH_DIR / "status.json"
 RETIREMENT_PATH = REGION_WATCH_DIR / "retirement_data.json"
 PRICING_PATH = REGION_WATCH_DIR / "pricing.json"
 HISTORY_DIR = REGION_WATCH_DIR / "history"
@@ -122,6 +123,25 @@ def load_snapshot(path: Path) -> Dict[str, dict]:
     """Load a JSON snapshot from disk."""
     with path.open(encoding="utf-8") as fh:
         return json.load(fh)
+
+
+# The watch runs daily, so three missed days means it is broken rather than late.
+STALE_AFTER_DAYS = 3
+
+
+def availability_date_note(status: Dict, today: datetime) -> str:
+    """When the availability data was read from Microsoft Learn, which is not when this page was built."""
+    checked = status.get("checked_at")
+    if not checked:
+        return "Date of the last availability check not recorded"
+    checked_at = datetime.fromisoformat(checked).replace(tzinfo=None)
+    days = (today - checked_at).days
+    note = f"Availability checked {checked_at:%Y-%m-%d %H:%M} UTC"
+    if days >= STALE_AFTER_DAYS:
+        note = f"<strong>{note}, {days} days ago. Newer models and regions are missing</strong>"
+    for name, failure in (status.get("failed_sources") or {}).items():
+        note += f" · {html_escape(name)} not readable since {failure['since'][:10]}, last known regions shown"
+    return note
 
 
 def load_history(path: Path) -> List[Dict]:
@@ -2898,7 +2918,7 @@ hide:
     </nav>
 </div>
 
-<p class="dash-footnote">Snapshot generated {today:%Y-%m-%d %H:%M} UTC{source_note}. Validate active deployments with the Models API and Azure Service Health.</p>
+<p class="dash-footnote">{availability_date_note(load_snapshot(STATUS_PATH), today)}{source_note}. Validate active deployments with the Models API and Azure Service Health.</p>
 """
 
 

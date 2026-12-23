@@ -87,13 +87,16 @@ jobs:
         run: |
           git config user.email "bot@users.noreply.github.com"
           git config user.name "region-bot"
-          git add .region-watch/regions_snapshot.json .region-watch/history .region-watch/pricing.json .region-watch/retirement_data.json region_diff.json REGION_AVAILABILITY.md
+          git add .region-watch/regions_snapshot.json .region-watch/history .region-watch/pricing.json .region-watch/retirement_data.json .region-watch/sources.json .region-watch/status.json region_diff.json REGION_AVAILABILITY.md
           git diff --cached --quiet || git commit -m "Update region snapshot"
           git push
 
       - name: Notify via GitHub issue
         if: ${{ hashFiles('region_diff.json') != '' && steps.detect.outputs.has_change == 'true' }}
         uses: actions/github-script@v7
+        env:
+          NOTIFY: ${{ vars.NOTIFY }} # who to mention, for example "@you @teammate"; default: the repo's owner
+          ISSUE_ASSIGNEES: ${{ vars.ISSUE_ASSIGNEES }}
         with:
           script: |
             const fs = require('fs');
@@ -230,7 +233,7 @@ jobs:
             // Footer
             body += `---\n\n`;
             body += `📖 [View full availability dashboard](https://${owner}.github.io/${repo}/)\n\n`;
-            body += `/cc @JinLee794\n`;
+            body += `/cc ${process.env.NOTIFY || `@${owner}`}\n`;
 
             // Find existing open issue
             const issues = await github.paginate(github.rest.issues.listForRepo, {owner, repo, labels: label, state: 'open'});
@@ -258,3 +261,33 @@ jobs:
                   }
                 }
             }
+
+      # A watch that breaks quietly looks the same as a week with no changes, so it says so on the
+      # issue people follow. Once per problem, and once when it clears.
+      - name: Report the watch's own health
+        if: ${{ always() }}
+        uses: actions/github-script@v7
+        env:
+          JOB_STATUS: ${{ job.status }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const stopped = process.env.JOB_STATUS !== 'success';
+            const failed = stopped ? {} : JSON.parse(fs.readFileSync('.region-watch/status.json', 'utf8')).failed_sources;
+            const names = Object.keys(failed);
+            const state = stopped ? 'stopped' : names.length ? `sources:${names.join(',')}` : 'ok';
+
+            const [issue] = await github.paginate(github.rest.issues.listForRepo, { owner, repo, labels: 'region-watch', state: 'open' });
+            if (!issue) { core.info('No open region-watch issue to report on'); return; }
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: issue.number });
+            const marks = comments.map((comment) => /<!-- watch-health:(.*?) -->/.exec(comment.body ?? '')?.[1]).filter(Boolean);
+            if ((marks.at(-1) ?? 'ok') === state) return;
+
+            const body = stopped
+              ? `## ⚠️ Region watch stopped\n\nToday's check did not finish, so changes are not being reported. [See the run](${run}).`
+              : names.length
+                ? `## ⚠️ A source could not be read\n\n${names.map((name) => `- \`${name}\`: ${failed[name].error}`).join('\n')}\n\nIts last known regions are kept. Changes from the other sources are still reported. [See the run](${run}).`
+                : `## ✅ Region watch is working again\n\nEvery source was read. [See the run](${run}).`;
+            await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `${body}\n\n<!-- watch-health:${state} -->` });
