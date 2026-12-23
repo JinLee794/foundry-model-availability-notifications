@@ -8,19 +8,19 @@ Automatically track which Azure AI models are available in which regions. Get no
 
 This project monitors Azure AI Foundry and:
 
-- Checks model availability every 6 hours
+- Checks model availability once a day
 - Detects when new models or regions are added/removed
-- Creates GitHub issues to notify you of changes
+- Comments on one GitHub issue when something changes, so everyone subscribed to it is notified
 - Publishes an interactive website showing all available models
 
 ## How It Works
 
 ```mermaid
 flowchart LR
-    A[Azure API] -->|Check every 6 hours| B[Compare Changes]
+    A[Microsoft Learn] -->|Check once a day| B[Compare Changes]
     B -->|Save results| C[JSON Files]
     C -->|Generate| D[Website]
-    C -->|Generate| E[GitHub Issues]
+    C -->|Comment| E[GitHub issue]
 
     style C fill:#fff3e0
     style D fill:#e8f5e9
@@ -29,14 +29,14 @@ flowchart LR
 
 ### Simple Explanation
 
-1. **GitHub Actions runs every 6 hours**
-   - Fetches current model data from Azure
+1. **GitHub Actions runs once a day**
+   - Reads the region tables Microsoft publishes on Microsoft Learn
    - Compares it to the previous snapshot
 
 2. **If changes are detected:**
    - Saves the new data to `.region-watch/regions_snapshot.json`
    - Records the change in `.region-watch/history/`
-   - Creates a GitHub issue describing what changed
+   - Comments on the open `region-watch` issue with what changed
 
 3. **Website is automatically updated:**
    - Reads the JSON data files
@@ -57,12 +57,14 @@ The website and notifications are just different ways to view this same data.
 
 ```
 ├── .github/workflows/
-│   ├── region-watch.yml       # Monitors Azure API every 6 hours
+│   ├── region-watch.yml       # Reads availability daily and comments on changes
 │   └── deploy-docs.yml        # Builds and deploys website
 │
 ├── .region-watch/
 │   ├── regions_snapshot.json  # Current model availability (source of truth)
 │   ├── history/               # Historical changes
+│   ├── sources.json           # What each Learn page said when it was last read, per model version
+│   ├── status.json            # When availability was last checked, and any page that could not be read
 │   ├── diff_regions.py        # Detects changes
 │   ├── fetch_prices.py        # Pulls list prices (Azure Retail Prices + Marketplace catalog APIs)
 │   ├── pricing.json           # Token, media and PTU list prices (East US 2)
@@ -120,7 +122,7 @@ cat region_diff.json
   - The five stages and the GA timeline.
   - A before/after view of what happens to a deployment on retirement day, for pay-as-you-go, PTU, Batch, preview and fine-tuned deployments.
   - How each upgrade setting behaves.
-  - Whether the replacement stays in your region or data zone, with live region coverage for each named replacement.
+  - Whether the replacement stays in your region or data zone, with live region coverage for each named replacement. Counts cover only the version that retires, because versions of one model run in different regions and retire on different dates.
   - A countdown to retirement, an FAQ, and badge and API reference.
 - **Retirements** - Interactive retirement planner: horizon tabs (this month, next month, 3/6/12 months), a calendar with retirement chips and deprecated-window spans (or a mini-month overview for longer horizons), a Gantt-style timeline view, search and category filters, and a plain-language agenda with replacements; followed by the full schedule table
 - **Change History** - Timeline of all availability changes
@@ -139,34 +141,30 @@ Lifecycle data comes from Microsoft's [model retirement schedule](https://learn.
 The finder and explorer are backed by `docs/assets/model-index.json`, which `generate_docs.py` writes on every run, and the Cost planner by `docs/assets/pricing.json`. Lifecycle badges show a plain-language explanation on hover or focus.
 
 Model names across the site carry a provider logo (catalog, Explorer, finder, dashboard and model pages). The logos live in `docs/assets/providers/<family-slug>.svg`, adapted from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT); see `docs/assets/providers/NOTICE.txt`. Providers without a logo fall back to `partner.svg`. To add one, drop in an SVG named after the family slug and add a matching `.pv--<slug>` rule in `docs/stylesheets/custom.css`.
+
 ### Notifications
 
-When changes are detected, a GitHub issue is automatically created with:
+When something changes, the workflow comments on the open issue labelled `region-watch`, with a summary, the regions added and removed for each model, and a link to the website. If there is no open issue with that label, it creates one.
 
-- Summary of what changed
-- List of added/removed regions per model
-- Link to the website for full details
+**Get notified:** open the [region watch issue](https://github.com/JinLee794/foundry-model-availability-notifications/issues/1) and choose **Subscribe**. GitHub then sends you each change by email or in GitHub Mobile, however you get notifications today. There is nothing to install.
 
-**Get Notified Automatically:**
+**If the watch breaks, it says so there too.** It comments once when a Microsoft Learn page can't be read or a run fails, and once when it recovers. A page that can't be read keeps its last known regions, and the others are still checked.
 
-To receive notifications when model availability changes:
+### Run Your Own Copy
 
-1. Watch this repository (click "Watch" at the top)
-2. Configure your notification settings to include "Issues"
-3. You'll get notified whenever a new issue is created with the `region-watch` label
+1. Fork the repository. In the fork's **Settings → General → Features**, turn on **Issues**, which forks have off.
+2. In the **Actions** tab, enable workflows. Then enable **Region watch**, because forks also have scheduled workflows off.
+3. In **Settings → Pages**, set the source to **GitHub Actions**. Skip this if you only want the notifications.
+4. Run **Region watch** once from the **Actions** tab. The issue appears with the first change it finds.
 
-**Tag Specific Users:**
+Set these under **Settings → Secrets and variables → Actions → Variables**:
 
-You can configure automatic mentions by setting the `ISSUE_ASSIGNEES` environment variable in the workflow:
+| Variable | What it does |
+|----------|--------------|
+| `NOTIFY` | Who each change mentions, for example `@you @teammate`. The default is the repository's owner. |
+| `ISSUE_ASSIGNEES` | Comma-separated usernames to assign when the issue is first created. Assignees are subscribed to it. |
 
-```yaml
-# In .github/workflows/region-watch.yml
-- name: Notify via GitHub issue
-  env:
-    ISSUE_ASSIGNEES: "user1,user2,user3"  # Add this line
-```
-
-This will automatically assign and notify specific team members when changes are detected
+To watch only some models, set `MODEL_MATRIX_INCLUDE_MODELS` or `MODEL_MATRIX_EXCLUDE_MODELS` (comma-separated names) on the **Run diff** step.
 
 ## Key Files Explained
 
@@ -176,7 +174,7 @@ This will automatically assign and notify specific team members when changes are
 | `.region-watch/diff_regions.py` | Fetches data from Azure and compares to snapshot |
 | `generate_docs.py` | Reads JSON and creates markdown pages |
 | `mkdocs.yml` | Configures the website theme and navigation |
-| `.github/workflows/region-watch.yml` | Runs the monitoring every 6 hours |
+| `.github/workflows/region-watch.yml` | Runs the monitoring once a day |
 | `.github/workflows/deploy-docs.yml` | Builds and publishes the website |
 | `ADDING_NEW_MODELS.md` | Guide for adding support for additional model families |
 
@@ -209,7 +207,7 @@ Currently tracking models from multiple Azure AI model families:
 
 **When it runs:**
 
-- Every 6 hours automatically
+- Once a day, at 07:00 UTC (GitHub often starts scheduled runs late)
 - Manually via GitHub Actions UI
 
 **What it does:**
@@ -217,8 +215,9 @@ Currently tracking models from multiple Azure AI model families:
 1. Fetch current model data from Azure
 2. Compare to previous snapshot
 3. Save new snapshot
-4. Create GitHub issue if changes found
-5. Trigger website rebuild
+4. Comment on the `region-watch` issue if anything changed
+5. Comment there too if a page could not be read, or the check itself failed
+6. Trigger website rebuild
 
 ### Documentation Workflow
 
@@ -245,7 +244,7 @@ Edit `.github/workflows/region-watch.yml`:
 ```yaml
 on:
   schedule:
-    - cron: "23 */6 * * *"  # Change to your preferred schedule
+    - cron: "0 7 * * *"  # Change to your preferred schedule
 ```
 
 ### Modify Website Theme

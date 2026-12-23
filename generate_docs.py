@@ -15,6 +15,8 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 REGION_WATCH_DIR = HERE / ".region-watch"
 SNAPSHOT_PATH = REGION_WATCH_DIR / "regions_snapshot.json"
+STATUS_PATH = REGION_WATCH_DIR / "status.json"
+SOURCES_PATH = REGION_WATCH_DIR / "sources.json"
 RETIREMENT_PATH = REGION_WATCH_DIR / "retirement_data.json"
 PRICING_PATH = REGION_WATCH_DIR / "pricing.json"
 HISTORY_DIR = REGION_WATCH_DIR / "history"
@@ -118,10 +120,50 @@ def sku_category_badge(cat: str, extra_title: str = "") -> str:
     return f'<span class="sku-badge sku-{cat.lower()}"{tooltip_attr}>{cat}</span>'
 
 
+def load_optional(path: Path) -> Dict[str, dict]:
+    """A file the watch writes on its first run, so a new copy builds before then."""
+    return load_snapshot(path) if path.exists() else {}
+
+
 def load_snapshot(path: Path) -> Dict[str, dict]:
     """Load a JSON snapshot from disk."""
     with path.open(encoding="utf-8") as fh:
         return json.load(fh)
+
+
+# The watch runs daily, so three missed days means it is broken rather than late.
+STALE_AFTER_DAYS = 3
+
+
+def last_check(status: Dict, today: datetime) -> Tuple[Optional[datetime], int]:
+    """When the availability data was read from Microsoft Learn, which is not when this page was built."""
+    checked = status.get("checked_at")
+    if not checked:
+        return None, 0
+    checked_at = datetime.fromisoformat(checked).replace(tzinfo=None)
+    return checked_at, (today - checked_at).days
+
+
+def freshness_badge(status: Dict, today: datetime) -> str:
+    checked_at, days = last_check(status, today)
+    if checked_at is None:
+        return ""
+    date = f"{checked_at:%b} {checked_at.day}, {checked_at:%Y}"
+    stale = days >= STALE_AFTER_DAYS
+    label = f"Out of date · last checked {date}" if stale else f"Live · checked {date}"
+    return f'<p class="dash-eyebrow"><span class="dash-freshness__dot{" is-stale" if stale else ""}"></span>{label}</p>'
+
+
+def availability_date_note(status: Dict, today: datetime) -> str:
+    checked_at, days = last_check(status, today)
+    if checked_at is None:
+        return "Date of the last availability check not recorded"
+    note = f"Availability checked {checked_at:%Y-%m-%d %H:%M} UTC"
+    if days >= STALE_AFTER_DAYS:
+        note = f"<strong>{note}, {days} days ago. Newer models and regions are missing</strong>"
+    for name, failure in (status.get("failed_sources") or {}).items():
+        note += f" · {html_escape(name)} not readable since {failure['since'][:10]}, last known regions shown"
+    return note
 
 
 def load_history(path: Path) -> List[Dict]:
@@ -1152,6 +1194,19 @@ def build_availability_bits(data: Dict[str, dict]) -> Dict[str, Dict[str, int]]:
         for region in payload.get("all", []):
             if not bits[model][region]:
                 bits[model][region] = DEPLOYMENT_TYPE_BY_KEY["av"]["bit"]
+    return bits
+
+
+def build_version_bits(sources: Dict[str, dict]) -> Dict[str, Dict[str, Dict[str, int]]]:
+    """Return model (lowercase) -> version -> region -> bitmask, for models whose table names versions."""
+    bits: Dict[str, Dict[str, Dict[str, int]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+    for source in sources.values():
+        for sku_key, models in (source.get("versions") or {}).items():
+            type_bit = DEPLOYMENT_TYPE_BY_KEY[sku_type_key(sku_key)]["bit"]
+            for model, versions in models.items():
+                for version, regions in versions.items():
+                    for region in regions:
+                        bits[model.lower()][version][region] |= type_bit
     return bits
 
 
@@ -2840,7 +2895,7 @@ hide:
 <section class="dash-hero">
     <div class="dash-hero__head">
         <div>
-            <p class="dash-eyebrow"><span class="dash-freshness__dot"></span>Live · updated {today:%b} {today.day}, {today:%Y}</p>
+            {freshness_badge(load_optional(STATUS_PATH), today)}
             <h1 class="dash-title">Foundry Model Availability</h1>
             <p class="dash-lede">Where every model runs, how you can deploy it, and when it retires.</p>
         </div>
@@ -2898,7 +2953,7 @@ hide:
     </nav>
 </div>
 
-<p class="dash-footnote">Snapshot generated {today:%Y-%m-%d %H:%M} UTC{source_note}. Validate active deployments with the Models API and Azure Service Health.</p>
+<p class="dash-footnote">{availability_date_note(load_optional(STATUS_PATH), today)}{source_note}. Validate active deployments with the Models API and Azure Service Health.</p>
 """
 
 
@@ -2913,14 +2968,28 @@ LCX_DEPLOYMENT_ROWS: List[Tuple[str, str, bool]] = [
 ]
 
 
-def build_replacement_coverage(retirement_data: Dict, availability_bits: Dict[str, Dict[str, int]], today: datetime) -> Tuple[List[Dict], int]:
+def build_replacement_coverage(
+    retirement_data: Dict,
+    availability_bits: Dict[str, Dict[str, int]],
+    today: datetime,
+    version_bits: Optional[Dict[str, Dict[str, Dict[str, int]]]] = None,
+) -> Tuple[List[Dict], int]:
     """Upcoming retirements that name a replacement, with per-deployment-type region overlap.
+
+    A date and a replacement belong to a version, so only the regions of the versions that retire
+    are counted. A model whose table names no versions is counted as a whole.
 
     Returns the groups plus the number of models retiring later without a named replacement yet.
     """
     by_lower = {name.lower(): name for name in availability_bits}
-    groups: Dict[Tuple[str, str], Dict] = {}
+    groups: Dict[Tuple[str, str, datetime], Dict] = {}
     unnamed: Set[str] = set()
+
+    def regions_of(name: str, versions: List[str], bit: int) -> Set[str]:
+        known = (version_bits or {}).get(name.lower(), {})
+        listed = [known[version] for version in versions if version in known]
+        return {region for bits in listed or [availability_bits[name]] for region, mask in bits.items() if mask & bit}
+
     for category, entries in retirement_data.get("models", {}).items():
         if category == "fine_tuned":
             continue
@@ -2936,9 +3005,14 @@ def build_replacement_coverage(retirement_data: Dict, availability_bits: Dict[st
             old, new = by_lower.get(model.lower()), by_lower.get(replacement.lower())
             if not old or not new or old == new:
                 continue
-            group = groups.setdefault((old, new), {"old": old, "new": new, "date": retire, "estimate": estimate, "versions": []})
-            if retire < group["date"]:
-                group["date"], group["estimate"] = retire, estimate
+            regional = by_lower.get((entry.get("regional_replacement") or "").lower())
+            group = groups.setdefault((old, new, retire), {
+                "old": old, "new": new, "date": retire, "estimate": estimate, "versions": [],
+                "new_version": str(entry.get("replacement_version") or ""),
+                "regional": regional if regional != new else None,
+                "regional_version": str(entry.get("regional_replacement_version") or ""),
+                "regional_standard_retired": bool(entry.get("regional_standard_retired")),
+            })
             version = str(entry.get("version") or "")
             if version and version not in group["versions"]:
                 group["versions"].append(version)
@@ -2948,12 +3022,16 @@ def build_replacement_coverage(retirement_data: Dict, availability_bits: Dict[st
         rows = []
         for key, label, auto in LCX_DEPLOYMENT_ROWS:
             bit = DEPLOYMENT_TYPE_BY_KEY[key]["bit"]
-            old_regions = {region for region, mask in availability_bits[group["old"]].items() if mask & bit}
+            if key == "rs" and group["regional_standard_retired"]:
+                continue
+            old_regions = regions_of(group["old"], group["versions"], bit)
             if not old_regions:
                 continue
-            new_regions = {region for region, mask in availability_bits[group["new"]].items() if mask & bit}
+            regional = group["regional"] if key in ("rs", "rp") else None
+            new_regions = regions_of(regional or group["new"], [group["regional_version" if regional else "new_version"]], bit)
             rows.append({
                 "label": label,
+                "to": regional,
                 "auto": auto,
                 "total": len(old_regions),
                 "covered": len(old_regions & new_regions),
@@ -2986,6 +3064,7 @@ def render_replacement_coverage(groups: List[Dict], unnamed: int, today: datetim
         tone = "danger" if days <= 30 else "warning" if days <= 90 else "info"
         when = ("No earlier than " if group["estimate"] else "") + format_short_date(group["date"])
         versions = ", ".join(group["versions"])
+        gone = " · Regional Standard already retired" if group["regional_standard_retired"] else ""
         rows = []
         for row in group["rows"]:
             pct = row["covered"] / row["total"] * 100
@@ -3002,7 +3081,7 @@ def render_replacement_coverage(groups: List[Dict], unnamed: int, today: datetim
                     f'{icon("renew" if row["auto"] else "hand")} {lead} {html_escape(shown)}{more}</span>'
                 )
             rows.append(f"""<li class="lcx-cov__row lcx-cov__row--{mode}">
-            <span class="lcx-cov__type">{row["label"]}<small>{"Upgraded for you" if row["auto"] else "You migrate"}</small></span>
+            <span class="lcx-cov__type">{row["label"]}<small>{"Upgraded for you" if row["auto"] else "You migrate"}{f" to {html_escape(row['to'])}" if row["to"] else ""}</small></span>
             <span class="lcx-cov__bar" role="img" aria-label="Replacement offered in {row["covered"]} of {row["total"]} regions"><i style="--p:{pct:.1f}%"></i></span>
             <span class="lcx-cov__num"><b>{row["covered"]}</b>/{row["total"]}</span>
             {note}
@@ -3017,7 +3096,7 @@ def render_replacement_coverage(groups: List[Dict], unnamed: int, today: datetim
             </div>
             <span class="lc-badge lc-badge--{tone}">Retires {format_countdown(days)}</span>
         </header>
-        <p class="lcx-cov__meta">{when}{f" · version {html_escape(versions)}" if versions else ""}</p>
+        <p class="lcx-cov__meta">{when}{f" · version {html_escape(versions)}" if versions else ""}{gone}</p>
         <ul class="lcx-cov__rows">
         {"".join(rows)}
         </ul>
@@ -3209,7 +3288,7 @@ def render_lifecycle_countdown() -> str:
 def generate_lifecycle_page(lifecycles: Dict[str, Dict], retirement_data: Dict, availability_bits: Dict[str, Dict[str, int]], today: datetime) -> str:
     """Plain-language guide to how Foundry model lifecycles and retirements work."""
     counts = lifecycle_stage_counts(lifecycles)
-    coverage, unnamed = build_replacement_coverage(retirement_data, availability_bits, today)
+    coverage, unnamed = build_replacement_coverage(retirement_data, availability_bits, today, build_version_bits(load_optional(SOURCES_PATH)))
     example = next((g for g in coverage if any(r["auto"] for r in g["rows"])), None)
     old, new = (example["old"], example["new"]) if example else ("gpt-4.1", "gpt-5")
     version = example["versions"][0] if example and example["versions"] else ""
@@ -3265,7 +3344,7 @@ def generate_lifecycle_page(lifecycles: Dict[str, Dict], retirement_data: Dict, 
 
 ### Is the replacement already where the old model runs?
 
-<p class="lcx-intro">For each upcoming retirement with a named replacement: of the regions where the retiring model runs today, how many already offer the replacement with the <b>same deployment type</b>.</p>
+<p class="lcx-intro">For each upcoming retirement with a named replacement: of the regions where the retiring version runs today, how many already offer the replacement with the <b>same deployment type</b>. Only the regions of the version that retires are counted, in the Azure public cloud.</p>
 
 {render_replacement_coverage(coverage, unnamed, today)}
 
@@ -3423,7 +3502,7 @@ hide:
 
 {chr(10).join(sections)}
 
-<p class="dash-footnote">Not sure which deployment type you need? See <a href="../ptu/">Deployment types &amp; PTU</a>. Last updated {datetime.utcnow():%Y-%m-%d %H:%M UTC}.</p>
+<p class="dash-footnote">Not sure which deployment type you need? See <a href="../ptu/">Deployment types &amp; PTU</a>. {availability_date_note(load_optional(STATUS_PATH), datetime.utcnow())}.</p>
 """
 
 
