@@ -21,8 +21,8 @@ MOVED_PAGE = "## What is model router\n\nThe table moved to another page.\n"
 
 
 LAST_READ = {
-    "matrix": {"standard-global": {"old-model": ["East US"], "gone-model": ["East US"], "model-router": ["Japan East"]}},
-    "router": {"standard-global": {"model-router": ["UK South"]}},
+    "matrix": {"versions": {}, "skus": {"standard-global": {"old-model": ["East US"], "gone-model": ["East US"], "model-router": ["Japan East"]}}},
+    "router": {"versions": {}, "skus": {"standard-global": {"model-router": ["UK South"]}}},
 }
 
 
@@ -33,8 +33,8 @@ def scrape(pages, last_read=LAST_READ):
 
 def everything_known():
     combined = {}
-    for skus in LAST_READ.values():
-        for sku, models in skus.items():
+    for source in LAST_READ.values():
+        for sku, models in source["skus"].items():
             for model, regions in models.items():
                 known = combined.setdefault(model, {"all": [], "skus": {sku: {"label": "", "regions": []}}})
                 known["all"] = known["skus"][sku]["regions"] = sorted({*known["all"], *regions})

@@ -131,8 +131,43 @@ def parse_replacements(cell: str) -> List[Tuple[str, str]]:
     return out
 
 
+def parse_scoped_replacements(cell: str) -> Dict[str, Tuple[str, str]]:
+    """'Global and Data Zone: a (2026-09-22)Regional: b (2025-11-13)' -> {'global': (a, ..), 'regional': (b, ..)}."""
+    parts = re.split(r"(Global and Data Zone|Regional):\s*", clean(re.sub(r"<br\s*/?>", " ", cell)))
+    scoped = {}
+    for scope, text in zip(parts[1::2], parts[2::2]):
+        named = parse_replacements(text)
+        if named:
+            scoped["regional" if scope == "Regional" else "global"] = named[0]
+    return scoped
+
+
+def iter_footnotes(markdown: str) -> Dict[Tuple[str, str], str]:
+    """{(H2/H3 the note sits under, number): text}. Numbers restart under each heading."""
+    notes: Dict[Tuple[str, str], str] = {}
+    headings: Dict[int, str] = {}
+    current = None
+    for line in markdown.splitlines():
+        heading = re.match(r"^(#{2,3})\s+(.*)$", line)
+        note = re.match(r"^\^(\d+)\^\s+(.*)$", line)
+        if heading:
+            headings = {k: v for k, v in headings.items() if k < len(heading.group(1))}
+            headings[len(heading.group(1))] = clean(heading.group(2))
+            current = None
+        elif note:
+            current = ("/".join(headings[k] for k in sorted(headings)), note.group(1))
+            notes[current] = note.group(2)
+        elif current and not line.lstrip().startswith("|"):
+            notes[current] += " " + line
+    return notes
+
+
+REGIONAL_STANDARD_GONE = re.compile(r"already-retired regional standard|regional standard deployments (?:have )?retired", re.I)
+
+
 def parse(markdown: str) -> Tuple[Dict[str, List[Dict]], str]:
     models: Dict[str, List[Dict]] = {}
+    footnotes = iter_footnotes(markdown)
     updated = ""
     date_match = re.search(r"^ms\.date:\s*(\d{1,2})/(\d{1,2})/(\d{4})", markdown, re.M)
     iso_match = re.search(r"^ms\.date:\s*(\d{4}-\d{2}-\d{2})", markdown, re.M)
@@ -188,6 +223,16 @@ def parse(markdown: str) -> Tuple[Dict[str, List[Dict]], str]:
             }
             if replacements and replacements[0][1]:
                 entry["replacement_version"] = replacements[0][1]
+            scoped = parse_scoped_replacements(row[col["replacement"]]) if "replacement" in col else {}
+            if "global" in scoped:
+                entry["replacement"], entry["replacement_version"] = scoped["global"]
+                if "regional" in scoped:
+                    entry["regional_replacement"], entry["regional_replacement_version"] = scoped["regional"]
+                replacements = replacements[:1]
+            section = "/".join(headings[k] for k in sorted(headings) if k <= 3)
+            notes = " ".join(footnotes.get((section, number), "") for number in re.findall(r"\^(\d+)\^", row[col["retirement date"]]))
+            if REGIONAL_STANDARD_GONE.search(notes):
+                entry["regional_standard_retired"] = True
             if len(replacements) > 1:
                 entry["replacement_alts"] = [name for name, _ in replacements[1:]]
             if qualifier:

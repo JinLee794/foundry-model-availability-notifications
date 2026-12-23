@@ -285,6 +285,28 @@ def parse_table(table: str) -> dict:
 
     return model_regions
 
+def parse_table_versions(table: str) -> dict:
+    """{model: {version: set(regions)}} for a model x region table with a Version column. Versions of
+    one model retire on different dates and don't run in the same regions."""
+    rows = [split_cells(line) for line in table.strip().splitlines() if line.strip()]
+    result = defaultdict(lambda: defaultdict(set))
+    if len(rows) < 3:
+        return result
+    header = [plain_cell(cell) for cell in rows[0]]
+    column = next((idx for idx, name in enumerate(header) if name.lower() == "version"), None)
+    if column is None or "model" not in header[0].lower():
+        return result
+    for cells in rows[2:]:
+        if len(cells) <= column:
+            continue
+        version = plain_cell(cells[column])
+        for model in parse_model_names(cells[0]):
+            for idx in range(column + 1, min(len(cells), len(header))):
+                if version and is_available_cell(cells[idx]):
+                    result[model][version].add(format_region_name(header[idx]))
+    return result
+
+
 def _clean_heading(text: str) -> str:
     text = html.unescape(text)
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
@@ -347,6 +369,22 @@ def extract_source_models(markdown: str, source: dict) -> dict:
             result[sku][model].update(regions)
     for section in sorted(unmapped):
         print(f"Warning: {source['name']}: ignoring unmapped section {section!r}", file=sys.stderr)
+    return result
+
+
+def extract_source_versions(markdown: str, source: dict) -> dict:
+    """{sku_key: {model: {version: [regions]}}} for a region-matrix page."""
+    result: dict = {}
+    for headings, table in iter_tables(markdown):
+        if source.get("within_h2") and headings.get("h2") != source["within_h2"]:
+            continue
+        sku = source["sections"].get(headings.get(source["heading"]))
+        if not sku:
+            continue
+        for model, versions in parse_table_versions(table).items():
+            known = result.setdefault(sku, {}).setdefault(model, {})
+            for version, regions in versions.items():
+                known[version] = sorted({*known.get(version, []), *regions})
     return result
 
 
@@ -436,11 +474,13 @@ def build_current_snapshot(sources: list, last_read: Optional[dict] = None) -> t
     def scrape(source: dict, extract) -> None:
         name = source["name"]
         try:
-            by_sku = extract(fetch_markdown(source["url"]))
+            markdown = fetch_markdown(source["url"])
+            by_sku = extract(markdown)
             if not any(by_sku.values()):
                 raise RuntimeError(f"No model availability tables parsed from {source['url']}")
             read[name] = {
-                sku: {model: sorted(regions) for model, regions in models.items()} for sku, models in by_sku.items()
+                "skus": {sku: {model: sorted(regions) for model, regions in models.items()} for sku, models in by_sku.items()},
+                "versions": extract_source_versions(markdown, source) if source.get("kind", "matrix") == "matrix" else {},
             }
         except Exception as exc:
             if name not in (last_read or {}):
@@ -448,7 +488,7 @@ def build_current_snapshot(sources: list, last_read: Optional[dict] = None) -> t
             failed[name] = str(exc)
             read[name] = last_read[name]
             print(f"Warning: {name}: {exc}. Repeating what it said last time.", file=sys.stderr)
-        for sku, models in read[name].items():
+        for sku, models in read[name]["skus"].items():
             for model, regions in models.items():
                 combined[model][sku].update(regions)
 

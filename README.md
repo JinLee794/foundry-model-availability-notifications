@@ -63,7 +63,7 @@ The website and notifications are just different ways to view this same data.
 ├── .region-watch/
 │   ├── regions_snapshot.json  # Current model availability (source of truth)
 │   ├── history/               # Historical changes
-│   ├── sources.json           # What each Learn page said when it was last read
+│   ├── sources.json           # What each Learn page said when it was last read, per model version
 │   ├── status.json            # When availability was last checked, and any page that could not be read
 │   ├── diff_regions.py        # Detects changes
 │   ├── fetch_prices.py        # Pulls list prices (Azure Retail Prices + Marketplace catalog APIs)
@@ -122,7 +122,7 @@ cat region_diff.json
   - The five stages and the GA timeline.
   - A before/after view of what happens to a deployment on retirement day, for pay-as-you-go, PTU, Batch, preview and fine-tuned deployments.
   - How each upgrade setting behaves.
-  - Whether the replacement stays in your region or data zone, with live region coverage for each named replacement.
+  - Whether the replacement stays in your region or data zone, with live region coverage for each named replacement. Counts cover only the version that retires, because versions of one model run in different regions and retire on different dates.
   - A countdown to retirement, an FAQ, and badge and API reference.
 - **Retirements** - Interactive retirement planner: horizon tabs (this month, next month, 3/6/12 months), a calendar with retirement chips and deprecated-window spans (or a mini-month overview for longer horizons), a Gantt-style timeline view, search and category filters, and a plain-language agenda with replacements; followed by the full schedule table
 - **Change History** - Timeline of all availability changes
