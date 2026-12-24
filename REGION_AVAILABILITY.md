@@ -1,6 +1,6 @@
 # AI Foundry Model Availability by Region
 
-_Last updated: 2026-12-23 01:38 UTC_
+_Last updated: 2026-12-24 14:41 UTC_
 
 - Models tracked: **185**
 - Regions in snapshot: **35**
@@ -150,7 +150,7 @@ SKU labels observed:
 | gpt-5.4-pro | 🟢 Broad | 29 | 2 (Global Standard, Global coverage) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | gpt-5.5 | 🟢 Broad | 29 | 8 (Datazone Standard Priority Processing, Datazone provisioned managed, Datazone standard +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | gpt-6-astra | 🟢 Broad | 29 | 5 (Datazone provisioned managed, Datazone standard, Global Standard +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
-| gpt-6.2-sol | 🟢 Broad | 29 | 5 (Datazone Provisioned Managed Gov, Datazone Standard Gov, Datazone standard +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
+| gpt-6.2-sol | 🟢 Broad | 29 | 6 (Datazone Provisioned Managed Gov, Datazone Standard Gov, Datazone standard +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | gpt-chat-latest | 🟢 Broad | 29 | 3 (Datazone standard, Global Standard, Global coverage) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | o1 | 🟢 Broad | 29 | 5 (Datazone provisioned managed, Datazone standard, Global coverage +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | o3 | 🟢 Broad | 29 | 7 (Datazone provisioned managed, Datazone standard, Global batch +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
@@ -162,9 +162,9 @@ SKU labels observed:
 | gpt-6-luna | 🟢 Broad | 28 | 5 (Datazone provisioned managed, Datazone standard, Global Standard +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | gpt-6-sol | 🟢 Broad | 28 | 8 (Datazone Standard Priority Processing, Datazone provisioned managed, Datazone standard +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | gpt-6.1-sol | 🟢 Broad | 28 | 5 (Datazone provisioned managed, Datazone standard, Global Standard +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
-| gpt-6.3-astra | 🟢 Broad | 28 | 3 (Datazone standard, Global Standard, Global coverage) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
+| gpt-6.3-astra | 🟢 Broad | 28 | 5 (Datazone provisioned managed, Datazone standard, Global Standard +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | gpt-6.1-terra | 🟢 Broad | 27 | 3 (Datazone standard, Global Standard, Global coverage) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
-| gpt-6.2-astra | 🟢 Broad | 27 | 3 (Datazone standard, Global Standard, Global coverage) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
+| gpt-6.2-astra | 🟢 Broad | 27 | 4 (Datazone standard, Global Standard, Global coverage +) | `Australia East`, `Brazil South`, `Canada Central`, `Canada East`, `Central US`, `East US` |
 | gpt-5-nano | 🟢 Broad | 26 | 3 (Datazone standard, Global Standard, Global coverage) | `Australia East`, `Brazil South`, `Canada East`, `Central US`, `East US`, `East US 2` |
 | claude-haiku-4-5 | 🔴 Emerging | 9 | 2 (Global coverage, Marketplace Deployments Standard) | `Central US`, `East US`, `East US 2`, `North Central US`, `South Central US`, `Sweden Central` |
 | claude-haiku-5-5 | 🔴 Emerging | 9 | 3 (Global coverage, Marketplace Deployments Datazone Standard, Marketplace Deployments Standard) | `Central US`, `East US`, `East US 2`, `North Central US`, `South Central US`, `Sweden Central` |
@@ -4422,35 +4422,35 @@ SKU labels observed:
 
 </details>
 <details>
-<summary>gpt-6.2-sol — 29 regions across 5 SKU labels</summary>
+<summary>gpt-6.2-sol — 29 regions across 6 SKU labels</summary>
 
-- `Australia East` — Datazone standard, Global Standard, Global coverage
-- `Brazil South` — Global Standard, Global coverage
-- `Canada Central` — Global Standard, Global coverage
-- `Canada East` — Global Standard, Global coverage
-- `Central US` — Datazone standard, Global Standard, Global coverage
-- `East US` — Datazone standard, Global Standard, Global coverage
-- `France Central` — Datazone standard, Global Standard, Global coverage
-- `Germany West Central` — Datazone standard, Global Standard, Global coverage
-- `Italy North` — Datazone standard, Global Standard, Global coverage
-- `Japan East` — Datazone standard, Global Standard, Global coverage
-- `Korea Central` — Datazone standard, Global Standard, Global coverage
-- `North Central US` — Datazone standard, Global Standard, Global coverage
-- `Norway East` — Datazone standard, Global Standard, Global coverage
-- `Poland Central` — Datazone standard, Global Standard, Global coverage
-- `South Africa North` — Global Standard, Global coverage
-- `South Central US` — Datazone standard, Global Standard, Global coverage
-- `South India` — Datazone standard, Global Standard, Global coverage
-- `Southeast Asia` — Datazone standard, Global Standard, Global coverage
-- `Spain Central` — Datazone standard, Global Standard, Global coverage
-- `Sweden Central` — Datazone standard, Global Standard, Global coverage
-- `Switzerland North` — Datazone standard, Global Standard, Global coverage
-- `Switzerland West` — Global Standard, Global coverage
-- `UAE North` — Global Standard, Global coverage
-- `UK South` — Global Standard, Global coverage
-- `West Europe` — Datazone standard, Global Standard, Global coverage
-- `West US` — Datazone standard, Global Standard, Global coverage
-- `West US 3` — Datazone standard, Global Standard, Global coverage
+- `Australia East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Brazil South` — Global Standard, Global coverage, Provisioned global
+- `Canada Central` — Global Standard, Global coverage, Provisioned global
+- `Canada East` — Global Standard, Global coverage, Provisioned global
+- `Central US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `East US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `France Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Germany West Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Italy North` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Japan East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Korea Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `North Central US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Norway East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Poland Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `South Africa North` — Global Standard, Global coverage, Provisioned global
+- `South Central US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `South India` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Southeast Asia` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Spain Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Sweden Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Switzerland North` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Switzerland West` — Global Standard, Global coverage, Provisioned global
+- `UAE North` — Global Standard, Global coverage, Provisioned global
+- `UK South` — Global Standard, Global coverage, Provisioned global
+- `West Europe` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `West US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `West US 3` — Datazone standard, Global Standard, Global coverage, Provisioned global
 - `usgovarizona` — Datazone Provisioned Managed Gov, Datazone Standard Gov, Global coverage
 - `usgovvirginia` — Datazone Provisioned Managed Gov, Datazone Standard Gov, Global coverage
 
@@ -4823,36 +4823,36 @@ SKU labels observed:
 
 </details>
 <details>
-<summary>gpt-6.3-astra — 28 regions across 3 SKU labels</summary>
+<summary>gpt-6.3-astra — 28 regions across 5 SKU labels</summary>
 
-- `Australia East` — Datazone standard, Global Standard, Global coverage
-- `Brazil South` — Global Standard, Global coverage
-- `Canada Central` — Global Standard, Global coverage
-- `Canada East` — Global Standard, Global coverage
-- `Central US` — Datazone standard, Global Standard, Global coverage
-- `East US` — Datazone standard, Global Standard, Global coverage
-- `East US 2` — Datazone standard, Global Standard, Global coverage
-- `France Central` — Datazone standard, Global Standard, Global coverage
-- `Germany West Central` — Datazone standard, Global Standard, Global coverage
-- `Italy North` — Datazone standard, Global Standard, Global coverage
-- `Japan East` — Datazone standard, Global Standard, Global coverage
-- `Korea Central` — Datazone standard, Global Standard, Global coverage
-- `North Central US` — Datazone standard, Global Standard, Global coverage
-- `Norway East` — Datazone standard, Global Standard, Global coverage
-- `Poland Central` — Datazone standard, Global Standard, Global coverage
-- `South Africa North` — Global Standard, Global coverage
-- `South Central US` — Datazone standard, Global Standard, Global coverage
-- `South India` — Datazone standard, Global Standard, Global coverage
-- `Southeast Asia` — Datazone standard, Global Standard, Global coverage
-- `Spain Central` — Datazone standard, Global Standard, Global coverage
-- `Sweden Central` — Datazone standard, Global Standard, Global coverage
-- `Switzerland North` — Datazone standard, Global Standard, Global coverage
-- `Switzerland West` — Global Standard, Global coverage
-- `UAE North` — Global Standard, Global coverage
-- `UK South` — Global Standard, Global coverage
-- `West Europe` — Datazone standard, Global Standard, Global coverage
-- `West US` — Datazone standard, Global Standard, Global coverage
-- `West US 3` — Datazone standard, Global Standard, Global coverage
+- `Australia East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Brazil South` — Global Standard, Global coverage, Provisioned global
+- `Canada Central` — Global Standard, Global coverage, Provisioned global
+- `Canada East` — Global Standard, Global coverage, Provisioned global
+- `Central US` — Datazone provisioned managed, Datazone standard, Global Standard, Global coverage, Provisioned global
+- `East US` — Datazone provisioned managed, Datazone standard, Global Standard, Global coverage, Provisioned global
+- `East US 2` — Datazone provisioned managed, Datazone standard, Global Standard, Global coverage, Provisioned global
+- `France Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Germany West Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Italy North` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Japan East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Korea Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `North Central US` — Datazone provisioned managed, Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Norway East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Poland Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `South Africa North` — Global Standard, Global coverage, Provisioned global
+- `South Central US` — Datazone provisioned managed, Datazone standard, Global Standard, Global coverage, Provisioned global
+- `South India` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Southeast Asia` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Spain Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Sweden Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Switzerland North` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Switzerland West` — Global Standard, Global coverage, Provisioned global
+- `UAE North` — Global Standard, Global coverage, Provisioned global
+- `UK South` — Global Standard, Global coverage, Provisioned global
+- `West Europe` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `West US` — Datazone provisioned managed, Datazone standard, Global Standard, Global coverage, Provisioned global
+- `West US 3` — Datazone provisioned managed, Datazone standard, Global Standard, Global coverage, Provisioned global
 
 </details>
 <details>
@@ -4888,35 +4888,35 @@ SKU labels observed:
 
 </details>
 <details>
-<summary>gpt-6.2-astra — 27 regions across 3 SKU labels</summary>
+<summary>gpt-6.2-astra — 27 regions across 4 SKU labels</summary>
 
-- `Australia East` — Datazone standard, Global Standard, Global coverage
-- `Brazil South` — Global Standard, Global coverage
-- `Canada Central` — Global Standard, Global coverage
-- `Canada East` — Global Standard, Global coverage
-- `Central US` — Datazone standard, Global Standard, Global coverage
-- `East US` — Datazone standard, Global Standard, Global coverage
-- `France Central` — Datazone standard, Global Standard, Global coverage
-- `Germany West Central` — Datazone standard, Global Standard, Global coverage
-- `Italy North` — Datazone standard, Global Standard, Global coverage
-- `Japan East` — Datazone standard, Global Standard, Global coverage
-- `Korea Central` — Datazone standard, Global Standard, Global coverage
-- `North Central US` — Datazone standard, Global Standard, Global coverage
-- `Norway East` — Datazone standard, Global Standard, Global coverage
-- `Poland Central` — Datazone standard, Global Standard, Global coverage
-- `South Africa North` — Global Standard, Global coverage
-- `South Central US` — Datazone standard, Global Standard, Global coverage
-- `South India` — Datazone standard, Global Standard, Global coverage
-- `Southeast Asia` — Datazone standard, Global Standard, Global coverage
-- `Spain Central` — Datazone standard, Global Standard, Global coverage
-- `Sweden Central` — Datazone standard, Global Standard, Global coverage
-- `Switzerland North` — Datazone standard, Global Standard, Global coverage
-- `Switzerland West` — Global Standard, Global coverage
-- `UAE North` — Global Standard, Global coverage
-- `UK South` — Global Standard, Global coverage
-- `West Europe` — Datazone standard, Global Standard, Global coverage
-- `West US` — Datazone standard, Global Standard, Global coverage
-- `West US 3` — Datazone standard, Global Standard, Global coverage
+- `Australia East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Brazil South` — Global Standard, Global coverage, Provisioned global
+- `Canada Central` — Global Standard, Global coverage, Provisioned global
+- `Canada East` — Global Standard, Global coverage, Provisioned global
+- `Central US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `East US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `France Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Germany West Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Italy North` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Japan East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Korea Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `North Central US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Norway East` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Poland Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `South Africa North` — Global Standard, Global coverage, Provisioned global
+- `South Central US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `South India` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Southeast Asia` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Spain Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Sweden Central` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Switzerland North` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `Switzerland West` — Global Standard, Global coverage, Provisioned global
+- `UAE North` — Global Standard, Global coverage, Provisioned global
+- `UK South` — Global Standard, Global coverage, Provisioned global
+- `West Europe` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `West US` — Datazone standard, Global Standard, Global coverage, Provisioned global
+- `West US 3` — Datazone standard, Global Standard, Global coverage, Provisioned global
 
 </details>
 <details>
@@ -5586,6 +5586,7 @@ SKU labels observed:
 
 ## Recent changes
 
+- **2026-12-24 14:40 UTC** — gpt-6.2-astra: Provisioned global added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, and West US 3 | gpt-6.2-sol: Provisioned global added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, and West US 3 | gpt-6.3-astra: Datazone provisioned managed added Central US, East US, East US 2, North Central US, South Central US, West US, and West US 3; Provisioned global added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, and West US 3
 - **2026-12-23 01:38 UTC** — Microsoft-Decision-1: Global coverage removed Australia East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Poland Central, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, West Central US, West Europe, West US, West US 2, and West US 3; Datazone standard removed Australia East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Poland Central, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, West Central US, West Europe, West US, West US 2, and West US 3; Standard global deployments removed Central US, East US, East US 2, France Central, Germany West Central, Italy North, North Central US, Poland Central, South Central US, Spain Central, Sweden Central, West Central US, West Europe, West US, West US 2, and West US 3 | Microsoft-Decision-1.1: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Datazone standard added Australia East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Poland Central, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, West Central US, West Europe, West US, West US 2, and West US 3; Standard global deployments added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | claude-opus-5-6: Global coverage added Central US, East US, East US 2, North Central US, South Central US, Sweden Central, West Central US, West US, and West US 3; Marketplace Deployments Standard added Central US, East US, East US 2, North Central US, South Central US, Sweden Central, West Central US, West US, and West US 3 | claude-sonnet-5-6: Global coverage added Central US, East US, East US 2, North Central US, South Central US, Sweden Central, West Central US, West US, and West US 3; Marketplace Deployments Datazone Standard added Central US, East US, East US 2, North Central US, South Central US, West Central US, West US, and West US 3; Marketplace Deployments Standard added Central US, East US, East US 2, North Central US, South Central US, Sweden Central, West Central US, West US, and West US 3 | codex-mini: Global coverage removed Central US, East US 2, and Sweden Central; Standard global deployments removed Central US, East US 2, and Sweden Central | gpt-6-luna: Datazone standard added Australia East, Japan East, Korea Central, South India, and Southeast Asia | gpt-6.2-astra: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, and West US 3; Datazone standard added Australia East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, West Europe, West US, and West US 3; Standard global deployments added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, and West US 3 | gpt-6.2-sol: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, West US 3, usgovarizona, and usgovvirginia; Datazone Provisioned Managed Gov added usgovarizona and usgovvirginia; Datazone standard added Australia East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, West Europe, West US, and West US 3; Datazone Standard Gov added usgovarizona and usgovvirginia; Standard global deployments added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, and West US 3 | gpt-6.3-astra: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, and West US 3; Datazone standard added Australia East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, West Europe, West US, and West US 3; Standard global deployments added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, West Europe, West US, and West US 3 | gpt-image-1: Global coverage removed East US 2, Poland Central, Sweden Central, UAE North, and West US 3; Standard global deployments removed East US 2, Poland Central, Sweden Central, UAE North, and West US 3 | gpt-image-2.6-flare: Global coverage added East US 2, Poland Central, Sweden Central, UAE North, and West US 3; Standard global deployments added East US 2, Poland Central, Sweden Central, UAE North, and West US 3 | gpt-image-2.6-sunburst: Global coverage added East US 2, Poland Central, Sweden Central, UAE North, and West US 3; Standard global deployments added East US 2, Poland Central, Sweden Central, UAE North, and West US 3 | gpt-live-1: Datazone standard added Central US, East US 2, and West US 3 | gpt-live-1.1: Global coverage added Canada Central, Central US, East US 2, France Central, South India, Sweden Central, UAE North, and West US 3; Datazone standard added Central US, East US 2, and West US 3; Standard global deployments added Canada Central, Central US, East US 2, France Central, South India, Sweden Central, UAE North, and West US 3 | gpt-live-transcribe: Datazone standard added Central US, East US 2, and West US 3 | gpt-transcribe: Datazone standard added Central US, East US 2, and West US 3 | muse-ember-1.1: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Marketplace Deployments Standard added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | muse-spark-1.3: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Marketplace Deployments Standard added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | muse-wonder-1.0: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Marketplace Deployments Standard added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | o1: Datazone standard removed France Central, Italy North, South Central US, West Europe, and West US; Standard global deployments removed Australia East, Brazil South, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, UAE North, UK South, West Europe, West US, and West US 3; Standard (all) removed East US, East US 2, North Central US, South Central US, Sweden Central, West US, and West US 3 | o3: Datazone standard removed Central US, East US, France Central, Germany West Central, Italy North, Poland Central, South Central US, Spain Central, West Europe, and West US; Standard global deployments removed Australia East, Brazil South, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, UAE North, UK South, West Europe, West US, and West US 3 | o3-deep-research: Global coverage removed Norway East and West US; Standard global deployments removed Norway East and West US | o3-mini: Datazone standard removed Central US, East US, France Central, Germany West Central, Italy North, Poland Central, South Central US, Spain Central, West Europe, and West US; Standard global deployments removed Australia East, Brazil South, Canada East, Central US, East US, France Central, Germany West Central, Italy North, Japan East, Korea Central, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Switzerland North, UAE North, UK South, West Europe, and West US | o3-pro: Global coverage removed Central US, East US 2, and Sweden Central; Standard global deployments removed Central US, East US 2, and Sweden Central | o4-mini: Datazone standard removed Central US, East US, East US 2, France Central, Germany West Central, Italy North, North Central US, Poland Central, South Central US, Spain Central, Sweden Central, West Europe, West US, and West US 3; Standard global deployments removed Australia East, Brazil South, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, UAE North, UK South, West Europe, West US, and West US 3; Standard (all) removed East US, East US 2, North Central US, South Central US, Sweden Central, West US, and West US 3 | sora-2: Global coverage removed East US 2 and Sweden Central; Standard global deployments removed East US 2 and Sweden Central
 - **2026-11-12 15:48 UTC** — mistral-large-4-latest: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Datazone standard added Central US, East US, East US 2, France Central, Germany West Central, Italy North, North Central US, Poland Central, South Central US, Spain Central, Sweden Central, West Central US, West Europe, West US, West US 2, and West US 3; Standard global deployments added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | mistral-ocr-4-0: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Datazone standard added Central US, East US, East US 2, France Central, Germany West Central, Italy North, North Central US, Poland Central, South Central US, Spain Central, Sweden Central, West Central US, West Europe, West US, West US 2, and West US 3; Standard global deployments added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, Norway East, Poland Central, South Africa North, South Central US, South India, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3
 - **2026-11-10 15:26 UTC** — FW-DeepSeek-V4.1-Flash-1017: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Standard global deployments added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | FW-GLM-5.2-Fast: Global coverage removed Central US, East US, East US 2, North Central US, South Central US, West US, and West US 3; Datazone standard removed Central US, East US, East US 2, North Central US, South Central US, West US, and West US 3 | FW-GLM-5.3-Flash: Provisioned global added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | FW-Kimi-K3.1-Pro: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Datazone provisioned managed added Central US, East US, East US 2, North Central US, South Central US, West US, and West US 3; Provisioned global added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Standard global deployments added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | FW-NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Datazone provisioned managed added Central US, East US, East US 2, North Central US, South Central US, West US, and West US 3; Provisioned global added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | FW-NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4: Global coverage added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3; Datazone provisioned managed added Central US, East US, East US 2, North Central US, South Central US, West US, and West US 3; Provisioned global added Australia East, Brazil South, Canada Central, Canada East, Central US, East US, East US 2, France Central, Germany West Central, Italy North, Japan East, Japan West, Korea Central, North Central US, North Europe, Norway East, Poland Central, South Africa North, South Central US, South India, Southeast Asia, Spain Central, Sweden Central, Switzerland North, Switzerland West, UAE North, UK South, UK West, West Central US, West Europe, West US, West US 2, and West US 3 | claude-fable-5-2: Global coverage added East US 2 and Sweden Central; Marketplace Deployments Standard added East US 2 and Sweden Central | claude-fable-5-2-fast: Global coverage added East US 2 and Sweden Central; Marketplace Deployments Standard added East US 2 and Sweden Central
