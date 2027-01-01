@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T01:38:50Z",
+  "fetched_at": "2027-01-01T15:38:33Z",
   "source": "https://prices.azure.com/api/retail/prices",
   "marketplace_source": "https://catalogapi.azure.com/offers",
   "region": "eastus2",
@@ -717,14 +717,14 @@
     },
     "gpt-5.6-sol": {
       "datazone": {
-        "in": 4.4,
-        "out": 22.0,
-        "cached": 0.44
+        "in": 5.5,
+        "out": 33.0,
+        "cached": 0.55
       },
       "global": {
-        "out": 20.0,
-        "cached": 0.4,
-        "in": 4.0
+        "out": 30.0,
+        "cached": 0.5,
+        "in": 5.0
       }
     },
     "gpt-5.6-terra": {
